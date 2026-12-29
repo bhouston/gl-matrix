@@ -413,6 +413,29 @@ export function adjoint(out, a) {
  * @param {ReadonlyMat4} a the source matrix
  * @returns {Number} determinant of a
  */
+/**
+ * @param {readonly int[]} a
+ * @returns {int}
+ * @requires a.length === 16
+ * @requires -5 <= a[0] && a[0] <= 5
+ * @requires a[1] === 0
+ * @requires a[2] === 0
+ * @requires a[3] === 0
+ * @requires a[4] === 0
+ * @requires -5 <= a[5] && a[5] <= 5
+ * @requires a[6] === 0
+ * @requires a[7] === 0
+ * @requires a[8] === 0
+ * @requires a[9] === 0
+ * @requires -5 <= a[10] && a[10] <= 5
+ * @requires a[11] === 0
+ * @requires a[12] === 0
+ * @requires a[13] === 0
+ * @requires a[14] === 0
+ * @requires -5 <= a[15] && a[15] <= 5
+ * @ensures implies(a[0] === 0 && a[1] === 0 && a[2] === 0 && a[3] === 0 && a[4] === 0 && a[5] === 0 && a[6] === 0 && a[7] === 0 && a[8] === 0 && a[9] === 0 && a[10] === 0 && a[11] === 0 && a[12] === 0 && a[13] === 0 && a[14] === 0 && a[15] === 0, result === 0)
+ * @ensures implies(a[0] === 1 && a[1] === 0 && a[2] === 0 && a[3] === 0 && a[4] === 0 && a[5] === 1 && a[6] === 0 && a[7] === 0 && a[8] === 0 && a[9] === 0 && a[10] === 1 && a[11] === 0 && a[12] === 0 && a[13] === 0 && a[14] === 0 && a[15] === 1, result === 1)
+ */
 export function determinant(a) {
   let a00 = a[0],
     a01 = a[1],
@@ -1882,6 +1905,12 @@ export function targetTo(out, eye, target, up) {
  *
  * @param {ReadonlyMat4} a matrix to represent as a string
  * @returns {String} string representation of the matrix
+ */
+/**
+ * @param {readonly int[]} a
+ * @returns {string}
+ * @requires a.length === 16
+ * @ensures result.startsWith("mat4(") && result.endsWith(")")
  */
 export function str(a) {
   return (

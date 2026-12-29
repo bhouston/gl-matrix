@@ -833,6 +833,12 @@ export function normalize(out, a) {
  * @param {ReadonlyQuat2} a dual quaternion to represent as a string
  * @returns {String} string representation of the dual quat
  */
+/**
+ * @param {readonly int[]} a
+ * @returns {string}
+ * @requires a.length === 8
+ * @ensures result.startsWith("quat2(") && result.endsWith(")")
+ */
 export function str(a) {
   return (
     "quat2(" +

@@ -268,6 +268,23 @@ export function scaleAndAdd(out, a, b, scale) {
  * @param {ReadonlyVec4} b the second operand
  * @returns {Number} distance between a and b
  */
+/**
+ * @param {readonly int[]} a
+ * @param {readonly int[]} b
+ * @returns {number}
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @requires -1000 <= a[0] && a[0] <= 1000
+ * @requires -1000 <= a[1] && a[1] <= 1000
+ * @requires -1000 <= a[2] && a[2] <= 1000
+ * @requires -1000 <= a[3] && a[3] <= 1000
+ * @requires -1000 <= b[0] && b[0] <= 1000
+ * @requires -1000 <= b[1] && b[1] <= 1000
+ * @requires -1000 <= b[2] && b[2] <= 1000
+ * @requires -1000 <= b[3] && b[3] <= 1000
+ * @ensures result >= 0
+ * @ensures implies(a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3], result === 0)
+ */
 export function distance(a, b) {
   let x = b[0] - a[0];
   let y = b[1] - a[1];
@@ -283,6 +300,23 @@ export function distance(a, b) {
  * @param {ReadonlyVec4} b the second operand
  * @returns {Number} squared distance between a and b
  */
+/**
+ * @param {readonly int[]} a
+ * @param {readonly int[]} b
+ * @returns {int}
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @requires a[0] === 0 || a[0] === 1
+ * @requires a[1] === 0 || a[1] === 1
+ * @requires a[2] === 0 || a[2] === 1
+ * @requires a[3] === 0 || a[3] === 1
+ * @requires b[0] === 0 || b[0] === 1
+ * @requires b[1] === 0 || b[1] === 1
+ * @requires b[2] === 0 || b[2] === 1
+ * @requires b[3] === 0 || b[3] === 1
+ * @ensures result >= 0
+ * @ensures implies(a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3], result === 0)
+ */
 export function squaredDistance(a, b) {
   let x = b[0] - a[0];
   let y = b[1] - a[1];
@@ -296,6 +330,16 @@ export function squaredDistance(a, b) {
  *
  * @param {ReadonlyVec4} a vector to calculate length of
  * @returns {Number} length of a
+ */
+/**
+ * @param {readonly int[]} a
+ * @returns {number}
+ * @requires a.length === 4
+ * @requires a[0] === 0 || a[0] === 1
+ * @requires a[1] === 0 || a[1] === 1
+ * @requires a[2] === 0 || a[2] === 1
+ * @requires a[3] === 0 || a[3] === 1
+ * @ensures result >= 0
  */
 export function length(a) {
   let x = a[0];
@@ -568,6 +612,12 @@ export function zero(out) {
  *
  * @param {ReadonlyVec4} a vector to represent as a string
  * @returns {String} string representation of the vector
+ */
+/**
+ * @param {readonly int[]} a
+ * @returns {string}
+ * @requires a.length === 4
+ * @ensures result.startsWith("vec4(") && result.endsWith(")")
  */
 export function str(a) {
   return "vec4(" + a[0] + ", " + a[1] + ", " + a[2] + ", " + a[3] + ")";

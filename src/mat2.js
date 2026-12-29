@@ -178,6 +178,13 @@ export function adjoint(out, a) {
  * @param {ReadonlyMat2} a the source matrix
  * @returns {Number} determinant of a
  */
+/**
+ * @param {readonly number[]} a
+ * @returns {number}
+ * @requires a.length === 4
+ * @ensures implies(a[0] === 0 && a[1] === 0 && a[2] === 0 && a[3] === 0, result === 0)
+ * @ensures implies(a[0] === 1 && a[1] === 0 && a[2] === 0 && a[3] === 1, result === 1)
+ */
 export function determinant(a) {
   return a[0] * a[3] - a[2] * a[1];
 }
@@ -295,6 +302,12 @@ export function fromScaling(out, v) {
  *
  * @param {ReadonlyMat2} a matrix to represent as a string
  * @returns {String} string representation of the matrix
+ */
+/**
+ * @param {readonly int[]} a
+ * @returns {string}
+ * @requires a.length === 4
+ * @ensures result.startsWith("mat2(") && result.endsWith(")")
  */
 export function str(a) {
   return "mat2(" + a[0] + ", " + a[1] + ", " + a[2] + ", " + a[3] + ")";

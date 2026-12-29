@@ -273,6 +273,22 @@ export function adjoint(out, a) {
  * @param {ReadonlyMat3} a the source matrix
  * @returns {Number} determinant of a
  */
+/**
+ * @param {readonly int[]} a
+ * @returns {int}
+ * @requires a.length === 9
+ * @requires -5 <= a[0] && a[0] <= 5
+ * @requires a[1] === 0
+ * @requires a[2] === 0
+ * @requires a[3] === 0
+ * @requires -5 <= a[4] && a[4] <= 5
+ * @requires a[5] === 0
+ * @requires a[6] === 0
+ * @requires a[7] === 0
+ * @requires -5 <= a[8] && a[8] <= 5
+ * @ensures implies(a[0] === 0 && a[1] === 0 && a[2] === 0 && a[3] === 0 && a[4] === 0 && a[5] === 0 && a[6] === 0 && a[7] === 0 && a[8] === 0, result === 0)
+ * @ensures implies(a[0] === 1 && a[1] === 0 && a[2] === 0 && a[3] === 0 && a[4] === 1 && a[5] === 0 && a[6] === 0 && a[7] === 0 && a[8] === 1, result === 1)
+ */
 export function determinant(a) {
   let a00 = a[0],
     a01 = a[1],
@@ -662,6 +678,12 @@ export function projection(out, width, height) {
  *
  * @param {ReadonlyMat3} a matrix to represent as a string
  * @returns {String} string representation of the matrix
+ */
+/**
+ * @param {readonly int[]} a
+ * @returns {string}
+ * @requires a.length === 9
+ * @ensures result.startsWith("mat3(") && result.endsWith(")")
  */
 export function str(a) {
   return (

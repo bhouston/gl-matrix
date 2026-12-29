@@ -41,6 +41,12 @@ const radian = 180 / Math.PI;
  *
  * @param {Number} a Angle in Degrees
  */
+/**
+ * @param {number} a
+ * @returns {number}
+ * @ensures implies(a === 0, result === 0)
+ * @ensures implies(a > 0, result >= 0)
+ */
 export function toRadian(a) {
   return a * degree;
 }
@@ -49,6 +55,12 @@ export function toRadian(a) {
  * Convert Radian To Degree
  *
  * @param {Number} a Angle in Radians
+ */
+/**
+ * @param {number} a
+ * @returns {number}
+ * @ensures implies(a === 0, result === 0)
+ * @ensures implies(a > 0, result >= 0)
  */
 export function toDegree(a) {
   return a * radian;
@@ -63,6 +75,13 @@ export function toDegree(a) {
  * @param {Number} b          The second number to test.
  * @param {Number} tolerance  Absolute or relative tolerance (default glMatrix.EPSILON)
  * @returns {Boolean} True if the numbers are approximately equal, false otherwise.
+ */
+/**
+ * @param {number} a
+ * @param {number} b
+ * @param {number} tolerance
+ * @returns {boolean}
+ * @ensures implies(a === b, result)
  */
 export function equals(a, b, tolerance = EPSILON) {
   // `a === b` handles exactly-equal values (including matching infinities),

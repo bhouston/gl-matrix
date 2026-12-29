@@ -526,6 +526,12 @@ export function fromEuler(out, x, y, z, order = glMatrix.ANGLE_ORDER) {
  * @param {ReadonlyQuat} a vector to represent as a string
  * @returns {String} string representation of the vector
  */
+/**
+ * @param {readonly int[]} a
+ * @returns {string}
+ * @requires a.length === 4
+ * @ensures result.startsWith("quat(") && result.endsWith(")")
+ */
 export function str(a) {
   return "quat(" + a[0] + ", " + a[1] + ", " + a[2] + ", " + a[3] + ")";
 }
