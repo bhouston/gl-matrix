@@ -458,6 +458,15 @@ export function multiplyScalarAndAdd(out, a, b, scale) {
  * @param {ReadonlyMat2d} b The second matrix.
  * @returns {Boolean} True if the matrices are equal, false otherwise.
  */
+/**
+ * VerifyScript contract.
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 6
+ * @requires b.length === 6
+ * @ensures result === (a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3] && a[4] === b[4] && a[5] === b[5])
+ */
 export function exactEquals(a, b) {
   return (
     a[0] === b[0] &&

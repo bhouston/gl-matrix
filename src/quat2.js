@@ -862,6 +862,15 @@ export function str(a) {
  * @param {ReadonlyQuat2} b the second dual quaternion.
  * @returns {Boolean} true if the dual quaternions are equal, false otherwise.
  */
+/**
+ * VerifyScript contract.
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 8
+ * @requires b.length === 8
+ * @ensures result === (a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3] && a[4] === b[4] && a[5] === b[5] && a[6] === b[6] && a[7] === b[7])
+ */
 export function exactEquals(a, b) {
   return (
     a[0] === b[0] &&

@@ -311,6 +311,18 @@ export function length(a) {
  * @param {ReadonlyVec4} a vector to calculate squared length of
  * @returns {Number} squared length of a
  */
+/**
+ * VerifyScript contract.
+ * @param {readonly number[]} a
+ * @returns {number}
+ * @requires a.length === 4
+ * @requires !Number.isNaN(a[0])
+ * @requires !Number.isNaN(a[1])
+ * @requires !Number.isNaN(a[2])
+ * @requires !Number.isNaN(a[3])
+ * @ensures result >= 0
+ * @ensures !(a[0] === 0 && a[1] === 0 && a[2] === 0 && a[3] === 0) || result === 0
+ */
 export function squaredLength(a) {
   let x = a[0];
   let y = a[1];
@@ -378,6 +390,15 @@ export function normalize(out, a) {
  * @param {ReadonlyVec4} a the first operand
  * @param {ReadonlyVec4} b the second operand
  * @returns {Number} dot product of a and b
+ */
+/**
+ * VerifyScript contract.
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number}
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(result, b[0] * a[0] + b[1] * a[1] + b[2] * a[2] + b[3] * a[3])
  */
 export function dot(a, b) {
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
@@ -558,6 +579,15 @@ export function str(a) {
  * @param {ReadonlyVec4} a The first vector.
  * @param {ReadonlyVec4} b The second vector.
  * @returns {Boolean} True if the vectors are equal, false otherwise.
+ */
+/**
+ * VerifyScript contract.
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures result === (a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3])
  */
 export function exactEquals(a, b) {
   return a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3];
