@@ -41,6 +41,8 @@
     }
   ],
   "scripts": {
+    "vsc": "vsc",
+    "verify": "vsc && node verification/writes.mjs && vsc --no-config check verification/writes.ts",
     "test": "mocha --require @babel/register --recursive spec",
     "doc": "jsdoc -c jsdoc.config.json",
     "update-license-version": "node utils/update-license-version.js",
@@ -63,6 +65,7 @@
     "rollup": "^2.50.5",
     "rollup-plugin-size-snapshot": "^0.12.0",
     "rollup-plugin-terser": "^7.0.2",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "verifyscript": "0.0.24"
   }
 }
