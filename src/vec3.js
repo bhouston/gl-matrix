@@ -79,6 +79,17 @@ export function fromValues(x, y, z) {
  * @param {ReadonlyVec3} a the source vector
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[1]))
+ * @ensures Object.is(out[2], old(a[2]))
+ * @ensures result === out
+ */
 export function copy(out, a) {
   out[0] = a[0];
   out[1] = a[1];
@@ -95,6 +106,18 @@ export function copy(out, a) {
  * @param {Number} z Z component
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} x
+ * @param {number} y
+ * @param {number} z
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @ensures Object.is(out[0], x)
+ * @ensures Object.is(out[1], y)
+ * @ensures Object.is(out[2], z)
+ * @ensures result === out
+ */
 export function set(out, x, y, z) {
   out[0] = x;
   out[1] = y;
@@ -109,6 +132,19 @@ export function set(out, x, y, z) {
  * @param {ReadonlyVec3} a the first operand
  * @param {ReadonlyVec3} b the second operand
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]))
+ * @ensures result === out
  */
 export function add(out, a, b) {
   out[0] = a[0] + b[0];
@@ -125,6 +161,19 @@ export function add(out, a, b) {
  * @param {ReadonlyVec3} b the second operand
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(out[0], old(a[0]) - old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) - old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) - old(b[2]))
+ * @ensures result === out
+ */
 export function subtract(out, a, b) {
   out[0] = a[0] - b[0];
   out[1] = a[1] - b[1];
@@ -139,6 +188,19 @@ export function subtract(out, a, b) {
  * @param {ReadonlyVec3} a the first operand
  * @param {ReadonlyVec3} b the second operand
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(out[0], old(a[0]) * old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) * old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) * old(b[2]))
+ * @ensures result === out
  */
 export function multiply(out, a, b) {
   out[0] = a[0] * b[0];
@@ -155,6 +217,19 @@ export function multiply(out, a, b) {
  * @param {ReadonlyVec3} b the second operand
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(out[0], old(a[0]) / old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) / old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) / old(b[2]))
+ * @ensures result === out
+ */
 export function divide(out, a, b) {
   out[0] = a[0] / b[0];
   out[1] = a[1] / b[1];
@@ -169,6 +244,17 @@ export function divide(out, a, b) {
  * @param {ReadonlyVec3} a vector to ceil
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @ensures Object.is(out[0], Math.ceil(old(a[0])))
+ * @ensures Object.is(out[1], Math.ceil(old(a[1])))
+ * @ensures Object.is(out[2], Math.ceil(old(a[2])))
+ * @ensures result === out
+ */
 export function ceil(out, a) {
   out[0] = Math.ceil(a[0]);
   out[1] = Math.ceil(a[1]);
@@ -182,6 +268,17 @@ export function ceil(out, a) {
  * @param {vec3} out the receiving vector
  * @param {ReadonlyVec3} a vector to floor
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @ensures Object.is(out[0], Math.floor(old(a[0])))
+ * @ensures Object.is(out[1], Math.floor(old(a[1])))
+ * @ensures Object.is(out[2], Math.floor(old(a[2])))
+ * @ensures result === out
  */
 export function floor(out, a) {
   out[0] = Math.floor(a[0]);
@@ -198,6 +295,19 @@ export function floor(out, a) {
  * @param {ReadonlyVec3} b the second operand
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(out[0], Math.min(old(a[0]), old(b[0])))
+ * @ensures Object.is(out[1], Math.min(old(a[1]), old(b[1])))
+ * @ensures Object.is(out[2], Math.min(old(a[2]), old(b[2])))
+ * @ensures result === out
+ */
 export function min(out, a, b) {
   out[0] = Math.min(a[0], b[0]);
   out[1] = Math.min(a[1], b[1]);
@@ -213,6 +323,19 @@ export function min(out, a, b) {
  * @param {ReadonlyVec3} b the second operand
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(out[0], Math.max(old(a[0]), old(b[0])))
+ * @ensures Object.is(out[1], Math.max(old(a[1]), old(b[1])))
+ * @ensures Object.is(out[2], Math.max(old(a[2]), old(b[2])))
+ * @ensures result === out
+ */
 export function max(out, a, b) {
   out[0] = Math.max(a[0], b[0]);
   out[1] = Math.max(a[1], b[1]);
@@ -226,6 +349,17 @@ export function max(out, a, b) {
  * @param {vec3} out the receiving vector
  * @param {ReadonlyVec3} a vector to round
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @ensures result === out
+ * @ensures implies(Number.isInteger(old(a[0])) && Math.abs(old(a[0])) <= 1000, out[0] === old(a[0]))
+ * @ensures implies(Number.isInteger(old(a[1])) && Math.abs(old(a[1])) <= 1000, out[1] === old(a[1]))
+ * @ensures implies(Number.isInteger(old(a[2])) && Math.abs(old(a[2])) <= 1000, out[2] === old(a[2]))
  */
 export function round(out, a) {
   out[0] = glMatrix.round(a[0]);
@@ -257,6 +391,20 @@ export function scale(out, a, b) {
  * @param {ReadonlyVec3} b the second operand
  * @param {Number} scale the amount to scale b by before adding
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} scale
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]) * scale)
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]) * scale)
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]) * scale)
+ * @ensures result === out
  */
 export function scaleAndAdd(out, a, b, scale) {
   out[0] = a[0] + b[0] * scale;
@@ -354,6 +502,17 @@ export function squaredLength(a) {
  * @param {ReadonlyVec3} a vector to negate
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @ensures Object.is(out[0], -old(a[0]))
+ * @ensures Object.is(out[1], -old(a[1]))
+ * @ensures Object.is(out[2], -old(a[2]))
+ * @ensures result === out
+ */
 export function negate(out, a) {
   out[0] = -a[0];
   out[1] = -a[1];
@@ -368,6 +527,17 @@ export function negate(out, a) {
  * @param {ReadonlyVec3} a vector to invert
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @ensures Object.is(out[0], 1 / old(a[0]))
+ * @ensures Object.is(out[1], 1 / old(a[1]))
+ * @ensures Object.is(out[2], 1 / old(a[2]))
+ * @ensures result === out
+ */
 export function inverse(out, a) {
   out[0] = 1.0 / a[0];
   out[1] = 1.0 / a[1];
@@ -381,6 +551,15 @@ export function inverse(out, a) {
  * @param {vec3} out the receiving vector
  * @param {ReadonlyVec3} a vector to normalize
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @ensures result === out
+ * @ensures implies(old(a[0]) === 0 && old(a[1]) === 0 && old(a[2]) === 0, out[0] === 0 && out[1] === 0 && out[2] === 0)
  */
 export function normalize(out, a) {
   let x = a[0];
@@ -425,6 +604,19 @@ export function dot(a, b) {
  * @param {ReadonlyVec3} b the second operand
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(out[0], old(a[1]) * old(b[2]) - old(a[2]) * old(b[1]))
+ * @ensures Object.is(out[1], old(a[2]) * old(b[0]) - old(a[0]) * old(b[2]))
+ * @ensures Object.is(out[2], old(a[0]) * old(b[1]) - old(a[1]) * old(b[0]))
+ * @ensures result === out
+ */
 export function cross(out, a, b) {
   let ax = a[0],
     ay = a[1],
@@ -447,6 +639,20 @@ export function cross(out, a, b) {
  * @param {ReadonlyVec3} b the second operand
  * @param {Number} t interpolation amount, in the range [0-1], between the two inputs
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} t
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures Object.is(out[0], old(a[0]) + t * (old(b[0]) - old(a[0])))
+ * @ensures Object.is(out[1], old(a[1]) + t * (old(b[1]) - old(a[1])))
+ * @ensures Object.is(out[2], old(a[2]) + t * (old(b[2]) - old(a[2])))
+ * @ensures result === out
  */
 export function lerp(out, a, b, t) {
   let ax = a[0];
@@ -491,6 +697,26 @@ export function slerp(out, a, b, t) {
  * @param {Number} t interpolation amount, in the range [0-1], between the two inputs
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {readonly number[]} c
+ * @param {readonly number[]} d
+ * @param {number} t
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @requires c.length === 3
+ * @requires d.length === 3
+ * @requires 0 <= t && t <= 1
+ * @requires Math.abs(a[0]) <= 1000 && Math.abs(a[1]) <= 1000 && Math.abs(a[2]) <= 1000
+ * @requires Math.abs(b[0]) <= 1000 && Math.abs(b[1]) <= 1000 && Math.abs(b[2]) <= 1000
+ * @requires Math.abs(c[0]) <= 1000 && Math.abs(c[1]) <= 1000 && Math.abs(c[2]) <= 1000
+ * @requires Math.abs(d[0]) <= 1000 && Math.abs(d[1]) <= 1000 && Math.abs(d[2]) <= 1000
+ * @ensures result === out
+ */
 export function hermite(out, a, b, c, d, t) {
   let factorTimes2 = t * t;
   let factor1 = factorTimes2 * (2 * t - 3) + 1;
@@ -515,6 +741,26 @@ export function hermite(out, a, b, c, d, t) {
  * @param {ReadonlyVec3} d the fourth operand
  * @param {Number} t interpolation amount, in the range [0-1], between the two inputs
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {readonly number[]} c
+ * @param {readonly number[]} d
+ * @param {number} t
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @requires c.length === 3
+ * @requires d.length === 3
+ * @requires 0 <= t && t <= 1
+ * @requires Math.abs(a[0]) <= 1000 && Math.abs(a[1]) <= 1000 && Math.abs(a[2]) <= 1000
+ * @requires Math.abs(b[0]) <= 1000 && Math.abs(b[1]) <= 1000 && Math.abs(b[2]) <= 1000
+ * @requires Math.abs(c[0]) <= 1000 && Math.abs(c[1]) <= 1000 && Math.abs(c[2]) <= 1000
+ * @requires Math.abs(d[0]) <= 1000 && Math.abs(d[1]) <= 1000 && Math.abs(d[2]) <= 1000
+ * @ensures result === out
  */
 export function bezier(out, a, b, c, d, t) {
   let inverseFactor = 1 - t;
@@ -561,6 +807,16 @@ export function random(out, scale) {
  * @param {ReadonlyMat4} m matrix to transform with
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} m
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires m.length === 16
+ * @ensures result === out
+ */
 export function transformMat4(out, a, m) {
   let x = a[0],
     y = a[1],
@@ -581,6 +837,19 @@ export function transformMat4(out, a, m) {
  * @param {ReadonlyMat3} m the 3x3 matrix to transform with
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} m
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires m.length === 9
+ * @ensures Object.is(out[0], old(m[0]) * old(a[0]) + old(m[3]) * old(a[1]) + old(m[6]) * old(a[2]))
+ * @ensures Object.is(out[1], old(m[1]) * old(a[0]) + old(m[4]) * old(a[1]) + old(m[7]) * old(a[2]))
+ * @ensures Object.is(out[2], old(m[2]) * old(a[0]) + old(m[5]) * old(a[1]) + old(m[8]) * old(a[2]))
+ * @ensures result === out
+ */
 export function transformMat3(out, a, m) {
   let x = a[0],
     y = a[1],
@@ -599,6 +868,16 @@ export function transformMat3(out, a, m) {
  * @param {ReadonlyVec3} a the vector to transform
  * @param {ReadonlyQuat} q normalized quaternion to transform with
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} q
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires q.length === 4
+ * @ensures result === out
  */
 export function transformQuat(out, a, q) {
 
@@ -640,9 +919,28 @@ export function transformQuat(out, a, q) {
  * @param {Number} rad The angle of rotation in radians
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2])
+ * @requires b[0] === 0 && b[1] === 0 && b[2] === 0
+ * @ensures result === out
+ * @ensures implies(rad === 0, out[0] === old(a[0]))
+ * @ensures implies(rad === 0, out[1] === old(a[1]))
+ * @ensures implies(rad === 0, out[2] === old(a[2]))
+ */
 export function rotateX(out, a, b, rad) {
-  let p = [],
-    r = [];
+  /** @type {number[]} */
+  let p = [];
+  /** @type {number[]} */
+  let r = [];
   //Translate point to the origin
   p[0] = a[0] - b[0];
   p[1] = a[1] - b[1];
@@ -669,9 +967,28 @@ export function rotateX(out, a, b, rad) {
  * @param {Number} rad The angle of rotation in radians
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2])
+ * @requires b[0] === 0 && b[1] === 0 && b[2] === 0
+ * @ensures result === out
+ * @ensures implies(rad === 0, out[0] === old(a[0]))
+ * @ensures implies(rad === 0, out[1] === old(a[1]))
+ * @ensures implies(rad === 0, out[2] === old(a[2]))
+ */
 export function rotateY(out, a, b, rad) {
-  let p = [],
-    r = [];
+  /** @type {number[]} */
+  let p = [];
+  /** @type {number[]} */
+  let r = [];
   //Translate point to the origin
   p[0] = a[0] - b[0];
   p[1] = a[1] - b[1];
@@ -698,9 +1015,28 @@ export function rotateY(out, a, b, rad) {
  * @param {Number} rad The angle of rotation in radians
  * @returns {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2])
+ * @requires b[0] === 0 && b[1] === 0 && b[2] === 0
+ * @ensures result === out
+ * @ensures implies(rad === 0, out[0] === old(a[0]))
+ * @ensures implies(rad === 0, out[1] === old(a[1]))
+ * @ensures implies(rad === 0, out[2] === old(a[2]))
+ */
 export function rotateZ(out, a, b, rad) {
-  let p = [],
-    r = [];
+  /** @type {number[]} */
+  let p = [];
+  /** @type {number[]} */
+  let r = [];
   //Translate point to the origin
   p[0] = a[0] - b[0];
   p[1] = a[1] - b[1];
@@ -725,6 +1061,16 @@ export function rotateZ(out, a, b, rad) {
  * @param {ReadonlyVec3} b The second operand
  * @returns {Number} The angle in radians
  */
+/**
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number}
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @requires Math.abs(a[0]) <= 1 && Math.abs(a[1]) <= 1 && Math.abs(a[2]) <= 1
+ * @requires Math.abs(b[0]) <= 1 && Math.abs(b[1]) <= 1 && Math.abs(b[2]) <= 1
+ * @ensures result >= 0
+ */
 export function angle(a, b) {
   let ax = a[0],
     ay = a[1],
@@ -734,6 +1080,11 @@ export function angle(a, b) {
     bz = b[2],
     mag = Math.sqrt((ax * ax + ay * ay + az * az) * (bx * bx + by * by + bz * bz)),
     cosine = mag && dot(a, b) / mag;
+  /**
+   * @assert Number.isFinite(mag) && mag >= 0
+   * @assert !Number.isNaN(cosine)
+   * @assert -1 <= Math.min(Math.max(cosine, -1), 1) && Math.min(Math.max(cosine, -1), 1) <= 1
+   */
   return Math.acos(Math.min(Math.max(cosine, -1), 1));
 }
 
@@ -742,6 +1093,15 @@ export function angle(a, b) {
  *
  * @param {vec3} out the receiving vector
  * @returns {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @ensures Object.is(out[0], 0)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures result === out
  */
 export function zero(out) {
   out[0] = 0.0;
@@ -792,6 +1152,14 @@ export function exactEquals(a, b) {
  * @param {ReadonlyVec3} a The first vector.
  * @param {ReadonlyVec3} b The second vector.
  * @returns {Boolean} True if the vectors are equal, false otherwise.
+ */
+/**
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 3
+ * @requires b.length === 3
+ * @ensures implies(a[0] === b[0] && a[1] === b[1] && a[2] === b[2], result)
  */
 export function equals(a, b) {
   let a0 = a[0],

@@ -67,6 +67,30 @@ export function clone(a) {
  * @param {ReadonlyMat4} a the source matrix
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[1]))
+ * @ensures Object.is(out[2], old(a[2]))
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures Object.is(out[4], old(a[4]))
+ * @ensures Object.is(out[5], old(a[5]))
+ * @ensures Object.is(out[6], old(a[6]))
+ * @ensures Object.is(out[7], old(a[7]))
+ * @ensures Object.is(out[8], old(a[8]))
+ * @ensures Object.is(out[9], old(a[9]))
+ * @ensures Object.is(out[10], old(a[10]))
+ * @ensures Object.is(out[11], old(a[11]))
+ * @ensures Object.is(out[12], old(a[12]))
+ * @ensures Object.is(out[13], old(a[13]))
+ * @ensures Object.is(out[14], old(a[14]))
+ * @ensures Object.is(out[15], old(a[15]))
+ * @ensures result === out
+ */
 export function copy(out, a) {
   out[0] = a[0];
   out[1] = a[1];
@@ -168,6 +192,44 @@ export function fromValues(
  * @param {Number} m33 Component in column 3, row 3 position (index 15)
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} m00
+ * @param {number} m01
+ * @param {number} m02
+ * @param {number} m03
+ * @param {number} m10
+ * @param {number} m11
+ * @param {number} m12
+ * @param {number} m13
+ * @param {number} m20
+ * @param {number} m21
+ * @param {number} m22
+ * @param {number} m23
+ * @param {number} m30
+ * @param {number} m31
+ * @param {number} m32
+ * @param {number} m33
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @ensures Object.is(out[0], m00)
+ * @ensures Object.is(out[1], m01)
+ * @ensures Object.is(out[2], m02)
+ * @ensures Object.is(out[3], m03)
+ * @ensures Object.is(out[4], m10)
+ * @ensures Object.is(out[5], m11)
+ * @ensures Object.is(out[6], m12)
+ * @ensures Object.is(out[7], m13)
+ * @ensures Object.is(out[8], m20)
+ * @ensures Object.is(out[9], m21)
+ * @ensures Object.is(out[10], m22)
+ * @ensures Object.is(out[11], m23)
+ * @ensures Object.is(out[12], m30)
+ * @ensures Object.is(out[13], m31)
+ * @ensures Object.is(out[14], m32)
+ * @ensures Object.is(out[15], m33)
+ * @ensures result === out
+ */
 export function set(
   out,
   m00,
@@ -212,6 +274,28 @@ export function set(
  * @param {mat4} out the receiving matrix
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @ensures Object.is(out[0], 1)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[5], 1)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[8], 0)
+ * @ensures Object.is(out[9], 0)
+ * @ensures Object.is(out[10], 1)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[12], 0)
+ * @ensures Object.is(out[13], 0)
+ * @ensures Object.is(out[14], 0)
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
+ */
 export function identity(out) {
   out[0] = 1;
   out[1] = 0;
@@ -238,6 +322,30 @@ export function identity(out) {
  * @param {mat4} out the receiving matrix
  * @param {ReadonlyMat4} a the source matrix
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[4]))
+ * @ensures Object.is(out[2], old(a[8]))
+ * @ensures Object.is(out[3], old(a[12]))
+ * @ensures Object.is(out[4], old(a[1]))
+ * @ensures Object.is(out[5], old(a[5]))
+ * @ensures Object.is(out[6], old(a[9]))
+ * @ensures Object.is(out[7], old(a[13]))
+ * @ensures Object.is(out[8], old(a[2]))
+ * @ensures Object.is(out[9], old(a[6]))
+ * @ensures Object.is(out[10], old(a[10]))
+ * @ensures Object.is(out[11], old(a[14]))
+ * @ensures Object.is(out[12], old(a[3]))
+ * @ensures Object.is(out[13], old(a[7]))
+ * @ensures Object.is(out[14], old(a[11]))
+ * @ensures Object.is(out[15], old(a[15]))
+ * @ensures result === out
  */
 export function transpose(out, a) {
   // If we are transposing ourselves we can skip a few steps but have to cache some values
@@ -356,6 +464,16 @@ export function invert(out, a) {
  * @param {mat4} out the receiving matrix
  * @param {ReadonlyMat4} a the source matrix
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @requires Math.abs(a[0]) <= 1000 && Math.abs(a[1]) <= 1000 && Math.abs(a[2]) <= 1000 && Math.abs(a[3]) <= 1000 && Math.abs(a[4]) <= 1000 && Math.abs(a[5]) <= 1000 && Math.abs(a[6]) <= 1000 && Math.abs(a[7]) <= 1000 && Math.abs(a[8]) <= 1000 && Math.abs(a[9]) <= 1000 && Math.abs(a[10]) <= 1000 && Math.abs(a[11]) <= 1000 && Math.abs(a[12]) <= 1000 && Math.abs(a[13]) <= 1000 && Math.abs(a[14]) <= 1000 && Math.abs(a[15]) <= 1000
+ * @ensures result === out
+ * @ensures implies(a !== out, Object.is(a[0], old(a[0])) && Object.is(a[1], old(a[1])) && Object.is(a[2], old(a[2])) && Object.is(a[3], old(a[3])) && Object.is(a[4], old(a[4])) && Object.is(a[5], old(a[5])) && Object.is(a[6], old(a[6])) && Object.is(a[7], old(a[7])) && Object.is(a[8], old(a[8])) && Object.is(a[9], old(a[9])) && Object.is(a[10], old(a[10])) && Object.is(a[11], old(a[11])) && Object.is(a[12], old(a[12])) && Object.is(a[13], old(a[13])) && Object.is(a[14], old(a[14])) && Object.is(a[15], old(a[15])))
  */
 export function adjoint(out, a) {
   let a00 = a[0],
@@ -477,6 +595,32 @@ export function determinant(a) {
  * @param {ReadonlyMat4} b the second operand
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @requires b.length === 16
+ * @ensures Object.is(out[0], old(a[0]) * old(b[0]) + old(a[4]) * old(b[1]) + old(a[8]) * old(b[2]) + old(a[12]) * old(b[3]))
+ * @ensures Object.is(out[1], old(a[1]) * old(b[0]) + old(a[5]) * old(b[1]) + old(a[9]) * old(b[2]) + old(a[13]) * old(b[3]))
+ * @ensures Object.is(out[2], old(a[2]) * old(b[0]) + old(a[6]) * old(b[1]) + old(a[10]) * old(b[2]) + old(a[14]) * old(b[3]))
+ * @ensures Object.is(out[3], old(a[3]) * old(b[0]) + old(a[7]) * old(b[1]) + old(a[11]) * old(b[2]) + old(a[15]) * old(b[3]))
+ * @ensures Object.is(out[4], old(a[0]) * old(b[4]) + old(a[4]) * old(b[5]) + old(a[8]) * old(b[6]) + old(a[12]) * old(b[7]))
+ * @ensures Object.is(out[5], old(a[1]) * old(b[4]) + old(a[5]) * old(b[5]) + old(a[9]) * old(b[6]) + old(a[13]) * old(b[7]))
+ * @ensures Object.is(out[6], old(a[2]) * old(b[4]) + old(a[6]) * old(b[5]) + old(a[10]) * old(b[6]) + old(a[14]) * old(b[7]))
+ * @ensures Object.is(out[7], old(a[3]) * old(b[4]) + old(a[7]) * old(b[5]) + old(a[11]) * old(b[6]) + old(a[15]) * old(b[7]))
+ * @ensures Object.is(out[8], old(a[0]) * old(b[8]) + old(a[4]) * old(b[9]) + old(a[8]) * old(b[10]) + old(a[12]) * old(b[11]))
+ * @ensures Object.is(out[9], old(a[1]) * old(b[8]) + old(a[5]) * old(b[9]) + old(a[9]) * old(b[10]) + old(a[13]) * old(b[11]))
+ * @ensures Object.is(out[10], old(a[2]) * old(b[8]) + old(a[6]) * old(b[9]) + old(a[10]) * old(b[10]) + old(a[14]) * old(b[11]))
+ * @ensures Object.is(out[11], old(a[3]) * old(b[8]) + old(a[7]) * old(b[9]) + old(a[11]) * old(b[10]) + old(a[15]) * old(b[11]))
+ * @ensures Object.is(out[12], old(a[0]) * old(b[12]) + old(a[4]) * old(b[13]) + old(a[8]) * old(b[14]) + old(a[12]) * old(b[15]))
+ * @ensures Object.is(out[13], old(a[1]) * old(b[12]) + old(a[5]) * old(b[13]) + old(a[9]) * old(b[14]) + old(a[13]) * old(b[15]))
+ * @ensures Object.is(out[14], old(a[2]) * old(b[12]) + old(a[6]) * old(b[13]) + old(a[10]) * old(b[14]) + old(a[14]) * old(b[15]))
+ * @ensures Object.is(out[15], old(a[3]) * old(b[12]) + old(a[7]) * old(b[13]) + old(a[11]) * old(b[14]) + old(a[15]) * old(b[15]))
+ * @ensures result === out
+ */
 export function multiply(out, a, b) {
   let a00 = a[0],
     a01 = a[1],
@@ -542,6 +686,33 @@ export function multiply(out, a, b) {
  * @param {ReadonlyVec3} v vector to translate by
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @requires v.length === 3
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5]) && Number.isFinite(a[6]) && Number.isFinite(a[7]) && Number.isFinite(a[8]) && Number.isFinite(a[9]) && Number.isFinite(a[10]) && Number.isFinite(a[11]) && Number.isFinite(a[12]) && Number.isFinite(a[13]) && Number.isFinite(a[14]) && Number.isFinite(a[15])
+ * @ensures result === out
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[0] === old(a[0]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[1] === old(a[1]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[2] === old(a[2]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[3] === old(a[3]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[4] === old(a[4]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[5] === old(a[5]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[6] === old(a[6]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[7] === old(a[7]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[8] === old(a[8]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[9] === old(a[9]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[10] === old(a[10]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[11] === old(a[11]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[12] === old(a[12]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[13] === old(a[13]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[14] === old(a[14]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[15] === old(a[15]))
+ */
 export function translate(out, a, v) {
   let x = v[0],
     y = v[1],
@@ -599,6 +770,32 @@ export function translate(out, a, v) {
  * @param {ReadonlyVec3} v the vec3 to scale the matrix by
  * @returns {mat4} out
  **/
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @requires v.length === 3
+ * @ensures Object.is(out[0], old(a[0]) * old(v[0]))
+ * @ensures Object.is(out[1], old(a[1]) * old(v[0]))
+ * @ensures Object.is(out[2], old(a[2]) * old(v[0]))
+ * @ensures Object.is(out[3], old(a[3]) * old(v[0]))
+ * @ensures Object.is(out[4], old(a[4]) * old(v[1]))
+ * @ensures Object.is(out[5], old(a[5]) * old(v[1]))
+ * @ensures Object.is(out[6], old(a[6]) * old(v[1]))
+ * @ensures Object.is(out[7], old(a[7]) * old(v[1]))
+ * @ensures Object.is(out[8], old(a[8]) * old(v[2]))
+ * @ensures Object.is(out[9], old(a[9]) * old(v[2]))
+ * @ensures Object.is(out[10], old(a[10]) * old(v[2]))
+ * @ensures Object.is(out[11], old(a[11]) * old(v[2]))
+ * @ensures Object.is(out[12], old(a[12]))
+ * @ensures Object.is(out[13], old(a[13]))
+ * @ensures Object.is(out[14], old(a[14]))
+ * @ensures Object.is(out[15], old(a[15]))
+ * @ensures result === out
+ */
 export function scale(out, a, v) {
   let x = v[0],
     y = v[1],
@@ -714,6 +911,24 @@ export function rotate(out, a, rad, axis) {
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires Number.isFinite(rad)
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[1]))
+ * @ensures Object.is(out[2], old(a[2]))
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures Object.is(out[12], old(a[12]))
+ * @ensures Object.is(out[13], old(a[13]))
+ * @ensures Object.is(out[14], old(a[14]))
+ * @ensures Object.is(out[15], old(a[15]))
+ * @ensures result === out
+ */
 export function rotateX(out, a, rad) {
   let s = Math.sin(rad);
   let c = Math.cos(rad);
@@ -758,6 +973,24 @@ export function rotateX(out, a, rad) {
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires Number.isFinite(rad)
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @ensures Object.is(out[4], old(a[4]))
+ * @ensures Object.is(out[5], old(a[5]))
+ * @ensures Object.is(out[6], old(a[6]))
+ * @ensures Object.is(out[7], old(a[7]))
+ * @ensures Object.is(out[12], old(a[12]))
+ * @ensures Object.is(out[13], old(a[13]))
+ * @ensures Object.is(out[14], old(a[14]))
+ * @ensures Object.is(out[15], old(a[15]))
+ * @ensures result === out
+ */
 export function rotateY(out, a, rad) {
   let s = Math.sin(rad);
   let c = Math.cos(rad);
@@ -801,6 +1034,24 @@ export function rotateY(out, a, rad) {
  * @param {ReadonlyMat4} a the matrix to rotate
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires Number.isFinite(rad)
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @ensures Object.is(out[8], old(a[8]))
+ * @ensures Object.is(out[9], old(a[9]))
+ * @ensures Object.is(out[10], old(a[10]))
+ * @ensures Object.is(out[11], old(a[11]))
+ * @ensures Object.is(out[12], old(a[12]))
+ * @ensures Object.is(out[13], old(a[13]))
+ * @ensures Object.is(out[14], old(a[14]))
+ * @ensures Object.is(out[15], old(a[15]))
+ * @ensures result === out
  */
 export function rotateZ(out, a, rad) {
   let s = Math.sin(rad);
@@ -849,6 +1100,30 @@ export function rotateZ(out, a, rad) {
  * @param {ReadonlyVec3} v Translation vector
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires v.length === 3
+ * @ensures Object.is(out[0], 1)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[5], 1)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[8], 0)
+ * @ensures Object.is(out[9], 0)
+ * @ensures Object.is(out[10], 1)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[12], old(v[0]))
+ * @ensures Object.is(out[13], old(v[1]))
+ * @ensures Object.is(out[14], old(v[2]))
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
+ */
 export function fromTranslation(out, v) {
   out[0] = 1;
   out[1] = 0;
@@ -879,6 +1154,30 @@ export function fromTranslation(out, v) {
  * @param {mat4} out mat4 receiving operation result
  * @param {ReadonlyVec3} v Scaling vector
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires v.length === 3
+ * @ensures Object.is(out[0], old(v[0]))
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[5], old(v[1]))
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[8], 0)
+ * @ensures Object.is(out[9], 0)
+ * @ensures Object.is(out[10], old(v[2]))
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[12], 0)
+ * @ensures Object.is(out[13], 0)
+ * @ensures Object.is(out[14], 0)
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
  */
 export function fromScaling(out, v) {
   out[0] = v[0];
@@ -963,6 +1262,26 @@ export function fromRotation(out, rad, axis) {
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires Number.isFinite(rad)
+ * @requires out.length === 16
+ * @ensures Object.is(out[0], 1)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[8], 0)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[12], 0)
+ * @ensures Object.is(out[13], 0)
+ * @ensures Object.is(out[14], 0)
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
+ */
 export function fromXRotation(out, rad) {
   let s = Math.sin(rad);
   let c = Math.cos(rad);
@@ -998,6 +1317,26 @@ export function fromXRotation(out, rad) {
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires Number.isFinite(rad)
+ * @requires out.length === 16
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[5], 1)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[9], 0)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[12], 0)
+ * @ensures Object.is(out[13], 0)
+ * @ensures Object.is(out[14], 0)
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
+ */
 export function fromYRotation(out, rad) {
   let s = Math.sin(rad);
   let c = Math.cos(rad);
@@ -1032,6 +1371,26 @@ export function fromYRotation(out, rad) {
  * @param {mat4} out mat4 receiving operation result
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires Number.isFinite(rad)
+ * @requires out.length === 16
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[8], 0)
+ * @ensures Object.is(out[9], 0)
+ * @ensures Object.is(out[10], 1)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[12], 0)
+ * @ensures Object.is(out[13], 0)
+ * @ensures Object.is(out[14], 0)
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
  */
 export function fromZRotation(out, rad) {
   let s = Math.sin(rad);
@@ -1071,6 +1430,23 @@ export function fromZRotation(out, rad) {
  * @param {quat} q Rotation quaternion
  * @param {ReadonlyVec3} v Translation vector
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} q
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires q.length === 4
+ * @requires v.length === 3
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[12], old(v[0]))
+ * @ensures Object.is(out[13], old(v[1]))
+ * @ensures Object.is(out[14], old(v[2]))
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
  */
 export function fromRotationTranslation(out, q, v) {
   // Quaternion math
@@ -1154,6 +1530,17 @@ export function fromQuat2(out, a) {
  * @param  {ReadonlyMat4} mat Matrix to be decomposed (input)
  * @return {vec3} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} mat
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires mat.length === 16
+ * @ensures Object.is(out[0], old(mat[12]))
+ * @ensures Object.is(out[1], old(mat[13]))
+ * @ensures Object.is(out[2], old(mat[14]))
+ * @ensures result === out
+ */
 export function getTranslation(out, mat) {
   out[0] = mat[12];
   out[1] = mat[13];
@@ -1171,6 +1558,16 @@ export function getTranslation(out, mat) {
  * @param  {vec3} out Vector to receive scaling factor component
  * @param  {ReadonlyMat4} mat Matrix to be decomposed (input)
  * @return {vec3} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} mat
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires mat.length === 11
+ * @requires Number.isFinite(mat[0]) && Number.isFinite(mat[1]) && Number.isFinite(mat[2]) && Number.isFinite(mat[3]) && Number.isFinite(mat[4]) && Number.isFinite(mat[5]) && Number.isFinite(mat[6]) && Number.isFinite(mat[7]) && Number.isFinite(mat[8]) && Number.isFinite(mat[9]) && Number.isFinite(mat[10])
+ * @ensures result === out
+ * @ensures out[0] >= 0 && out[1] >= 0 && out[2] >= 0
  */
 export function getScaling(out, mat) {
   let m11 = mat[0];
@@ -1340,6 +1737,25 @@ export function decompose(out_r, out_t, out_s, mat) {
  * @param {ReadonlyVec3} s Scaling vector
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} q
+ * @param {readonly number[]} v
+ * @param {readonly number[]} s
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires q.length === 4
+ * @requires v.length === 3
+ * @requires s.length === 3
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[12], old(v[0]))
+ * @ensures Object.is(out[13], old(v[1]))
+ * @ensures Object.is(out[14], old(v[2]))
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
+ */
 export function fromRotationTranslationScale(out, q, v, s) {
   // Quaternion math
   let x = q[0],
@@ -1402,6 +1818,24 @@ export function fromRotationTranslationScale(out, q, v, s) {
  * @param {ReadonlyVec3} s Scaling vector
  * @param {ReadonlyVec3} o The origin vector around which to scale and rotate
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} q
+ * @param {readonly number[]} v
+ * @param {readonly number[]} s
+ * @param {readonly number[]} o
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires q.length === 4
+ * @requires v.length === 3
+ * @requires s.length === 3
+ * @requires o.length === 3
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
  */
 export function fromRotationTranslationScaleOrigin(out, q, v, s, o) {
   // Quaternion math
@@ -1469,6 +1903,21 @@ export function fromRotationTranslationScaleOrigin(out, q, v, s, o) {
  *
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} q
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires q.length === 4
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[12], 0)
+ * @ensures Object.is(out[13], 0)
+ * @ensures Object.is(out[14], 0)
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
+ */
 export function fromQuat(out, q) {
   let x = q[0],
     y = q[1],
@@ -1523,6 +1972,28 @@ export function fromQuat(out, q) {
  * @param {Number} far Far bound of the frustum
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} left
+ * @param {number} right
+ * @param {number} bottom
+ * @param {number} top
+ * @param {number} near
+ * @param {number} far
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[11], -1)
+ * @ensures Object.is(out[12], 0)
+ * @ensures Object.is(out[13], 0)
+ * @ensures Object.is(out[15], 0)
+ * @ensures result === out
+ */
 export function frustum(out, left, right, bottom, top, near, far) {
   let rl = 1 / (right - left);
   let tb = 1 / (top - bottom);
@@ -1558,6 +2029,28 @@ export function frustum(out, left, right, bottom, top, near, far) {
  * @param {number} near Near bound of the frustum
  * @param {number} far Far bound of the frustum, can be null or Infinity
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {number} fovy
+ * @param {number} aspect
+ * @param {number} near
+ * @param {number} far
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[8], 0)
+ * @ensures Object.is(out[9], 0)
+ * @ensures Object.is(out[11], -1)
+ * @ensures Object.is(out[12], 0)
+ * @ensures Object.is(out[13], 0)
+ * @ensures Object.is(out[15], 0)
+ * @ensures result === out
  */
 export function perspectiveNO(out, fovy, aspect, near, far) {
   const f = 1.0 / Math.tan(fovy / 2);
@@ -1605,6 +2098,28 @@ export const perspective = perspectiveNO;
  * @param {number} far Far bound of the frustum, can be null or Infinity
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} fovy
+ * @param {number} aspect
+ * @param {number} near
+ * @param {number} far
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[8], 0)
+ * @ensures Object.is(out[9], 0)
+ * @ensures Object.is(out[11], -1)
+ * @ensures Object.is(out[12], 0)
+ * @ensures Object.is(out[13], 0)
+ * @ensures Object.is(out[15], 0)
+ * @ensures result === out
+ */
 export function perspectiveZO(out, fovy, aspect, near, far) {
   const f = 1.0 / Math.tan(fovy / 2);
   out[0] = f / aspect;
@@ -1642,6 +2157,17 @@ export function perspectiveZO(out, fovy, aspect, near, far) {
  * @param {number} near Near bound of the frustum
  * @param {number} far Far bound of the frustum
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {{upDegrees: number, downDegrees: number, leftDegrees: number, rightDegrees: number}} fov
+ * @param {number} near
+ * @param {number} far
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires Number.isFinite(fov.upDegrees) && Number.isFinite(fov.downDegrees) && Number.isFinite(fov.leftDegrees) && Number.isFinite(fov.rightDegrees)
+ * @ensures result === out
+ * @ensures out[1] === 0 && out[2] === 0 && out[3] === 0 && out[4] === 0 && out[6] === 0 && out[7] === 0 && out[11] === -1 && out[12] === 0 && out[13] === 0 && out[15] === 0
  */
 export function perspectiveFromFieldOfView(out, fov, near, far) {
   let upTan = Math.tan((fov.upDegrees * Math.PI) / 180.0);
@@ -1683,6 +2209,28 @@ export function perspectiveFromFieldOfView(out, fov, near, far) {
  * @param {number} near Near bound of the frustum
  * @param {number} far Far bound of the frustum
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {number} left
+ * @param {number} right
+ * @param {number} bottom
+ * @param {number} top
+ * @param {number} near
+ * @param {number} far
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[8], 0)
+ * @ensures Object.is(out[9], 0)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
  */
 export function orthoNO(out, left, right, bottom, top, near, far) {
   const lr = 1 / (left - right);
@@ -1726,6 +2274,28 @@ export const ortho = orthoNO;
  * @param {number} near Near bound of the frustum
  * @param {number} far Far bound of the frustum
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {number} left
+ * @param {number} right
+ * @param {number} bottom
+ * @param {number} top
+ * @param {number} near
+ * @param {number} far
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures Object.is(out[8], 0)
+ * @ensures Object.is(out[9], 0)
+ * @ensures Object.is(out[11], 0)
+ * @ensures Object.is(out[15], 1)
+ * @ensures result === out
  */
 export function orthoZO(out, left, right, bottom, top, near, far) {
   const lr = 1 / (left - right);
@@ -1849,6 +2419,19 @@ export function lookAt(out, eye, center, up) {
  * @param {ReadonlyVec3} up vec3 pointing up
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} eye
+ * @param {readonly number[]} target
+ * @param {readonly number[]} up
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires eye.length === 3
+ * @requires target.length === 3
+ * @requires up.length === 3
+ * @ensures result === out
+ * @ensures out[3] === 0 && out[7] === 0 && out[11] === 0 && Object.is(out[12], old(eye[0])) && Object.is(out[13], old(eye[1])) && Object.is(out[14], old(eye[2])) && out[15] === 1
+ */
 export function targetTo(out, eye, target, up) {
   let eyex = eye[0],
     eyey = eye[1],
@@ -1956,6 +2539,14 @@ export function str(a) {
  * @param {ReadonlyMat4} a the matrix to calculate Frobenius norm of
  * @returns {Number} Frobenius norm
  */
+/**
+ * @param {readonly number[]} a
+ * @returns {number}
+ * @requires a.length === 16
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5]) && Number.isFinite(a[6]) && Number.isFinite(a[7]) && Number.isFinite(a[8]) && Number.isFinite(a[9]) && Number.isFinite(a[10]) && Number.isFinite(a[11]) && Number.isFinite(a[12]) && Number.isFinite(a[13]) && Number.isFinite(a[14]) && Number.isFinite(a[15])
+ * @ensures result >= 0
+ * @ensures implies(a[0] === 0 && a[1] === 0 && a[2] === 0 && a[3] === 0 && a[4] === 0 && a[5] === 0 && a[6] === 0 && a[7] === 0 && a[8] === 0 && a[9] === 0 && a[10] === 0 && a[11] === 0 && a[12] === 0 && a[13] === 0 && a[14] === 0 && a[15] === 0, result === 0)
+ */
 export function frob(a) {
   return Math.sqrt(
     a[0] * a[0] +
@@ -1985,6 +2576,32 @@ export function frob(a) {
  * @param {ReadonlyMat4} b the second operand
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @requires b.length === 16
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) + old(b[3]))
+ * @ensures Object.is(out[4], old(a[4]) + old(b[4]))
+ * @ensures Object.is(out[5], old(a[5]) + old(b[5]))
+ * @ensures Object.is(out[6], old(a[6]) + old(b[6]))
+ * @ensures Object.is(out[7], old(a[7]) + old(b[7]))
+ * @ensures Object.is(out[8], old(a[8]) + old(b[8]))
+ * @ensures Object.is(out[9], old(a[9]) + old(b[9]))
+ * @ensures Object.is(out[10], old(a[10]) + old(b[10]))
+ * @ensures Object.is(out[11], old(a[11]) + old(b[11]))
+ * @ensures Object.is(out[12], old(a[12]) + old(b[12]))
+ * @ensures Object.is(out[13], old(a[13]) + old(b[13]))
+ * @ensures Object.is(out[14], old(a[14]) + old(b[14]))
+ * @ensures Object.is(out[15], old(a[15]) + old(b[15]))
+ * @ensures result === out
+ */
 export function add(out, a, b) {
   out[0] = a[0] + b[0];
   out[1] = a[1] + b[1];
@@ -2012,6 +2629,32 @@ export function add(out, a, b) {
  * @param {ReadonlyMat4} a the first operand
  * @param {ReadonlyMat4} b the second operand
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @requires b.length === 16
+ * @ensures Object.is(out[0], old(a[0]) - old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) - old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) - old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) - old(b[3]))
+ * @ensures Object.is(out[4], old(a[4]) - old(b[4]))
+ * @ensures Object.is(out[5], old(a[5]) - old(b[5]))
+ * @ensures Object.is(out[6], old(a[6]) - old(b[6]))
+ * @ensures Object.is(out[7], old(a[7]) - old(b[7]))
+ * @ensures Object.is(out[8], old(a[8]) - old(b[8]))
+ * @ensures Object.is(out[9], old(a[9]) - old(b[9]))
+ * @ensures Object.is(out[10], old(a[10]) - old(b[10]))
+ * @ensures Object.is(out[11], old(a[11]) - old(b[11]))
+ * @ensures Object.is(out[12], old(a[12]) - old(b[12]))
+ * @ensures Object.is(out[13], old(a[13]) - old(b[13]))
+ * @ensures Object.is(out[14], old(a[14]) - old(b[14]))
+ * @ensures Object.is(out[15], old(a[15]) - old(b[15]))
+ * @ensures result === out
  */
 export function subtract(out, a, b) {
   out[0] = a[0] - b[0];
@@ -2041,6 +2684,31 @@ export function subtract(out, a, b) {
  * @param {Number} b amount to scale the matrix's elements by
  * @returns {mat4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} b
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @ensures Object.is(out[0], old(a[0]) * b)
+ * @ensures Object.is(out[1], old(a[1]) * b)
+ * @ensures Object.is(out[2], old(a[2]) * b)
+ * @ensures Object.is(out[3], old(a[3]) * b)
+ * @ensures Object.is(out[4], old(a[4]) * b)
+ * @ensures Object.is(out[5], old(a[5]) * b)
+ * @ensures Object.is(out[6], old(a[6]) * b)
+ * @ensures Object.is(out[7], old(a[7]) * b)
+ * @ensures Object.is(out[8], old(a[8]) * b)
+ * @ensures Object.is(out[9], old(a[9]) * b)
+ * @ensures Object.is(out[10], old(a[10]) * b)
+ * @ensures Object.is(out[11], old(a[11]) * b)
+ * @ensures Object.is(out[12], old(a[12]) * b)
+ * @ensures Object.is(out[13], old(a[13]) * b)
+ * @ensures Object.is(out[14], old(a[14]) * b)
+ * @ensures Object.is(out[15], old(a[15]) * b)
+ * @ensures result === out
+ */
 export function multiplyScalar(out, a, b) {
   out[0] = a[0] * b;
   out[1] = a[1] * b;
@@ -2069,6 +2737,33 @@ export function multiplyScalar(out, a, b) {
  * @param {ReadonlyMat4} b the second operand
  * @param {Number} scale the amount to scale b's elements by before adding
  * @returns {mat4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} scale
+ * @returns {number[]}
+ * @requires out.length === 16
+ * @requires a.length === 16
+ * @requires b.length === 16
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]) * scale)
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]) * scale)
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]) * scale)
+ * @ensures Object.is(out[3], old(a[3]) + old(b[3]) * scale)
+ * @ensures Object.is(out[4], old(a[4]) + old(b[4]) * scale)
+ * @ensures Object.is(out[5], old(a[5]) + old(b[5]) * scale)
+ * @ensures Object.is(out[6], old(a[6]) + old(b[6]) * scale)
+ * @ensures Object.is(out[7], old(a[7]) + old(b[7]) * scale)
+ * @ensures Object.is(out[8], old(a[8]) + old(b[8]) * scale)
+ * @ensures Object.is(out[9], old(a[9]) + old(b[9]) * scale)
+ * @ensures Object.is(out[10], old(a[10]) + old(b[10]) * scale)
+ * @ensures Object.is(out[11], old(a[11]) + old(b[11]) * scale)
+ * @ensures Object.is(out[12], old(a[12]) + old(b[12]) * scale)
+ * @ensures Object.is(out[13], old(a[13]) + old(b[13]) * scale)
+ * @ensures Object.is(out[14], old(a[14]) + old(b[14]) * scale)
+ * @ensures Object.is(out[15], old(a[15]) + old(b[15]) * scale)
+ * @ensures result === out
  */
 export function multiplyScalarAndAdd(out, a, b, scale) {
   out[0] = a[0] + b[0] * scale;
@@ -2133,6 +2828,29 @@ export function exactEquals(a, b) {
  * @param {ReadonlyMat4} a The first matrix.
  * @param {ReadonlyMat4} b The second matrix.
  * @returns {Boolean} True if the matrices are equal, false otherwise.
+ */
+/**
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 16
+ * @requires b.length === 16
+ * @ensures implies(Number.isNaN(a[0]) || Number.isNaN(b[0]), !result)
+ * @ensures implies(Number.isNaN(a[1]) || Number.isNaN(b[1]), !result)
+ * @ensures implies(Number.isNaN(a[2]) || Number.isNaN(b[2]), !result)
+ * @ensures implies(Number.isNaN(a[3]) || Number.isNaN(b[3]), !result)
+ * @ensures implies(Number.isNaN(a[4]) || Number.isNaN(b[4]), !result)
+ * @ensures implies(Number.isNaN(a[5]) || Number.isNaN(b[5]), !result)
+ * @ensures implies(Number.isNaN(a[6]) || Number.isNaN(b[6]), !result)
+ * @ensures implies(Number.isNaN(a[7]) || Number.isNaN(b[7]), !result)
+ * @ensures implies(Number.isNaN(a[8]) || Number.isNaN(b[8]), !result)
+ * @ensures implies(Number.isNaN(a[9]) || Number.isNaN(b[9]), !result)
+ * @ensures implies(Number.isNaN(a[10]) || Number.isNaN(b[10]), !result)
+ * @ensures implies(Number.isNaN(a[11]) || Number.isNaN(b[11]), !result)
+ * @ensures implies(Number.isNaN(a[12]) || Number.isNaN(b[12]), !result)
+ * @ensures implies(Number.isNaN(a[13]) || Number.isNaN(b[13]), !result)
+ * @ensures implies(Number.isNaN(a[14]) || Number.isNaN(b[14]), !result)
+ * @ensures implies(Number.isNaN(a[15]) || Number.isNaN(b[15]), !result)
  */
 export function equals(a, b) {
   let a0 = a[0],

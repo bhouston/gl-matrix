@@ -43,6 +43,18 @@ export function clone(a) {
  * @param {ReadonlyMat2} a the source matrix
  * @returns {mat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[1]))
+ * @ensures Object.is(out[2], old(a[2]))
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures result === out
+ */
 export function copy(out, a) {
   out[0] = a[0];
   out[1] = a[1];
@@ -56,6 +68,16 @@ export function copy(out, a) {
  *
  * @param {mat2} out the receiving matrix
  * @returns {mat2} out
+ */
+/**
+ * @param {number[]} out
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @ensures Object.is(out[0], 1)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 1)
+ * @ensures result === out
  */
 export function identity(out) {
   out[0] = 1;
@@ -93,6 +115,20 @@ export function fromValues(m00, m01, m10, m11) {
  * @param {Number} m11 Component in column 1, row 1 position (index 3)
  * @returns {mat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} m00
+ * @param {number} m01
+ * @param {number} m10
+ * @param {number} m11
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @ensures Object.is(out[0], m00)
+ * @ensures Object.is(out[1], m01)
+ * @ensures Object.is(out[2], m10)
+ * @ensures Object.is(out[3], m11)
+ * @ensures result === out
+ */
 export function set(out, m00, m01, m10, m11) {
   out[0] = m00;
   out[1] = m01;
@@ -107,6 +143,18 @@ export function set(out, m00, m01, m10, m11) {
  * @param {mat2} out the receiving matrix
  * @param {ReadonlyMat2} a the source matrix
  * @returns {mat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[2]))
+ * @ensures Object.is(out[2], old(a[1]))
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures result === out
  */
 export function transpose(out, a) {
   // If we are transposing ourselves we can skip a few steps but have to cache
@@ -161,6 +209,18 @@ export function invert(out, a) {
  * @param {ReadonlyMat2} a the source matrix
  * @returns {mat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], old(a[3]))
+ * @ensures Object.is(out[1], -old(a[1]))
+ * @ensures Object.is(out[2], -old(a[2]))
+ * @ensures Object.is(out[3], old(a[0]))
+ * @ensures result === out
+ */
 export function adjoint(out, a) {
   // Caching this value is necessary if out == a
   let a0 = a[0];
@@ -197,6 +257,20 @@ export function determinant(a) {
  * @param {ReadonlyMat2} b the second operand
  * @returns {mat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) * old(b[0]) + old(a[2]) * old(b[1]))
+ * @ensures Object.is(out[1], old(a[1]) * old(b[0]) + old(a[3]) * old(b[1]))
+ * @ensures Object.is(out[2], old(a[0]) * old(b[2]) + old(a[2]) * old(b[3]))
+ * @ensures Object.is(out[3], old(a[1]) * old(b[2]) + old(a[3]) * old(b[3]))
+ * @ensures result === out
+ */
 export function multiply(out, a, b) {
   let a0 = a[0],
     a1 = a[1],
@@ -221,6 +295,21 @@ export function multiply(out, a, b) {
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3])
+ * @ensures result === out
+ * @ensures implies(rad === 0, out[0] === old(a[0]))
+ * @ensures implies(rad === 0, out[1] === old(a[1]))
+ * @ensures implies(rad === 0, out[2] === old(a[2]))
+ * @ensures implies(rad === 0, out[3] === old(a[3]))
+ */
 export function rotate(out, a, rad) {
   let a0 = a[0],
     a1 = a[1],
@@ -243,6 +332,20 @@ export function rotate(out, a, rad) {
  * @param {ReadonlyVec2} v the vec2 to scale the matrix by
  * @returns {mat2} out
  **/
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires v.length === 2
+ * @ensures Object.is(out[0], old(a[0]) * old(v[0]))
+ * @ensures Object.is(out[1], old(a[1]) * old(v[0]))
+ * @ensures Object.is(out[2], old(a[2]) * old(v[1]))
+ * @ensures Object.is(out[3], old(a[3]) * old(v[1]))
+ * @ensures result === out
+ */
 export function scale(out, a, v) {
   let a0 = a[0],
     a1 = a[1],
@@ -268,6 +371,16 @@ export function scale(out, a, v) {
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires Number.isFinite(rad)
+ * @ensures result === out
+ * @ensures Object.is(out[0], Math.cos(rad)) && Object.is(out[1], Math.sin(rad))
+ * @ensures Object.is(out[2], -Math.sin(rad)) && Object.is(out[3], Math.cos(rad))
+ */
 export function fromRotation(out, rad) {
   let s = Math.sin(rad);
   let c = Math.cos(rad);
@@ -288,6 +401,18 @@ export function fromRotation(out, rad) {
  * @param {mat2} out mat2 receiving operation result
  * @param {ReadonlyVec2} v Scaling vector
  * @returns {mat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires v.length === 2
+ * @ensures Object.is(out[0], old(v[0]))
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], old(v[1]))
+ * @ensures result === out
  */
 export function fromScaling(out, v) {
   out[0] = v[0];
@@ -319,6 +444,14 @@ export function str(a) {
  * @param {ReadonlyMat2} a the matrix to calculate Frobenius norm of
  * @returns {Number} Frobenius norm
  */
+/**
+ * @param {readonly number[]} a
+ * @returns {number}
+ * @requires a.length === 4
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3])
+ * @ensures result >= 0
+ * @ensures implies(a[0] === 0 && a[1] === 0 && a[2] === 0 && a[3] === 0, result === 0)
+ */
 export function frob(a) {
   return Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2] + a[3] * a[3]);
 }
@@ -347,6 +480,20 @@ export function LDU(L, D, U, a) {
  * @param {ReadonlyMat2} b the second operand
  * @returns {mat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) + old(b[3]))
+ * @ensures result === out
+ */
 export function add(out, a, b) {
   out[0] = a[0] + b[0];
   out[1] = a[1] + b[1];
@@ -362,6 +509,20 @@ export function add(out, a, b) {
  * @param {ReadonlyMat2} a the first operand
  * @param {ReadonlyMat2} b the second operand
  * @returns {mat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) - old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) - old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) - old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) - old(b[3]))
+ * @ensures result === out
  */
 export function subtract(out, a, b) {
   out[0] = a[0] - b[0];
@@ -398,6 +559,16 @@ export function exactEquals(a, b) {
  * @param {ReadonlyMat2} b The second matrix.
  * @returns {Boolean} True if the matrices are equal, false otherwise.
  */
+/**
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @requires Math.abs(a[0]) <= 1000 && Math.abs(a[1]) <= 1000 && Math.abs(a[2]) <= 1000 && Math.abs(a[3]) <= 1000
+ * @requires Math.abs(b[0]) <= 1000 && Math.abs(b[1]) <= 1000 && Math.abs(b[2]) <= 1000 && Math.abs(b[3]) <= 1000
+ * @ensures implies(a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3], result)
+ */
 export function equals(a, b) {
   let a0 = a[0],
     a1 = a[1],
@@ -427,6 +598,19 @@ export function equals(a, b) {
  * @param {Number} b amount to scale the matrix's elements by
  * @returns {mat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], old(a[0]) * b)
+ * @ensures Object.is(out[1], old(a[1]) * b)
+ * @ensures Object.is(out[2], old(a[2]) * b)
+ * @ensures Object.is(out[3], old(a[3]) * b)
+ * @ensures result === out
+ */
 export function multiplyScalar(out, a, b) {
   out[0] = a[0] * b;
   out[1] = a[1] * b;
@@ -443,6 +627,21 @@ export function multiplyScalar(out, a, b) {
  * @param {ReadonlyMat2} b the second operand
  * @param {Number} scale the amount to scale b's elements by before adding
  * @returns {mat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} scale
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]) * scale)
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]) * scale)
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]) * scale)
+ * @ensures Object.is(out[3], old(a[3]) + old(b[3]) * scale)
+ * @ensures result === out
  */
 export function multiplyScalarAndAdd(out, a, b, scale) {
   out[0] = a[0] + b[0] * scale;

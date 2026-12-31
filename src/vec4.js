@@ -61,6 +61,18 @@ export function fromValues(x, y, z, w) {
  * @param {ReadonlyVec4} a the source vector
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[1]))
+ * @ensures Object.is(out[2], old(a[2]))
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures result === out
+ */
 export function copy(out, a) {
   out[0] = a[0];
   out[1] = a[1];
@@ -79,6 +91,20 @@ export function copy(out, a) {
  * @param {Number} w W component
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} x
+ * @param {number} y
+ * @param {number} z
+ * @param {number} w
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @ensures Object.is(out[0], x)
+ * @ensures Object.is(out[1], y)
+ * @ensures Object.is(out[2], z)
+ * @ensures Object.is(out[3], w)
+ * @ensures result === out
+ */
 export function set(out, x, y, z, w) {
   out[0] = x;
   out[1] = y;
@@ -94,6 +120,20 @@ export function set(out, x, y, z, w) {
  * @param {ReadonlyVec4} a the first operand
  * @param {ReadonlyVec4} b the second operand
  * @returns {vec4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) + old(b[3]))
+ * @ensures result === out
  */
 export function add(out, a, b) {
   out[0] = a[0] + b[0];
@@ -111,6 +151,20 @@ export function add(out, a, b) {
  * @param {ReadonlyVec4} b the second operand
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) - old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) - old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) - old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) - old(b[3]))
+ * @ensures result === out
+ */
 export function subtract(out, a, b) {
   out[0] = a[0] - b[0];
   out[1] = a[1] - b[1];
@@ -126,6 +180,20 @@ export function subtract(out, a, b) {
  * @param {ReadonlyVec4} a the first operand
  * @param {ReadonlyVec4} b the second operand
  * @returns {vec4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) * old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) * old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) * old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) * old(b[3]))
+ * @ensures result === out
  */
 export function multiply(out, a, b) {
   out[0] = a[0] * b[0];
@@ -143,6 +211,20 @@ export function multiply(out, a, b) {
  * @param {ReadonlyVec4} b the second operand
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) / old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) / old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) / old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) / old(b[3]))
+ * @ensures result === out
+ */
 export function divide(out, a, b) {
   out[0] = a[0] / b[0];
   out[1] = a[1] / b[1];
@@ -158,6 +240,18 @@ export function divide(out, a, b) {
  * @param {ReadonlyVec4} a vector to ceil
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], Math.ceil(old(a[0])))
+ * @ensures Object.is(out[1], Math.ceil(old(a[1])))
+ * @ensures Object.is(out[2], Math.ceil(old(a[2])))
+ * @ensures Object.is(out[3], Math.ceil(old(a[3])))
+ * @ensures result === out
+ */
 export function ceil(out, a) {
   out[0] = Math.ceil(a[0]);
   out[1] = Math.ceil(a[1]);
@@ -172,6 +266,18 @@ export function ceil(out, a) {
  * @param {vec4} out the receiving vector
  * @param {ReadonlyVec4} a vector to floor
  * @returns {vec4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], Math.floor(old(a[0])))
+ * @ensures Object.is(out[1], Math.floor(old(a[1])))
+ * @ensures Object.is(out[2], Math.floor(old(a[2])))
+ * @ensures Object.is(out[3], Math.floor(old(a[3])))
+ * @ensures result === out
  */
 export function floor(out, a) {
   out[0] = Math.floor(a[0]);
@@ -189,6 +295,20 @@ export function floor(out, a) {
  * @param {ReadonlyVec4} b the second operand
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], Math.min(old(a[0]), old(b[0])))
+ * @ensures Object.is(out[1], Math.min(old(a[1]), old(b[1])))
+ * @ensures Object.is(out[2], Math.min(old(a[2]), old(b[2])))
+ * @ensures Object.is(out[3], Math.min(old(a[3]), old(b[3])))
+ * @ensures result === out
+ */
 export function min(out, a, b) {
   out[0] = Math.min(a[0], b[0]);
   out[1] = Math.min(a[1], b[1]);
@@ -205,6 +325,20 @@ export function min(out, a, b) {
  * @param {ReadonlyVec4} b the second operand
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], Math.max(old(a[0]), old(b[0])))
+ * @ensures Object.is(out[1], Math.max(old(a[1]), old(b[1])))
+ * @ensures Object.is(out[2], Math.max(old(a[2]), old(b[2])))
+ * @ensures Object.is(out[3], Math.max(old(a[3]), old(b[3])))
+ * @ensures result === out
+ */
 export function max(out, a, b) {
   out[0] = Math.max(a[0], b[0]);
   out[1] = Math.max(a[1], b[1]);
@@ -219,6 +353,18 @@ export function max(out, a, b) {
  * @param {vec4} out the receiving vector
  * @param {ReadonlyVec4} a vector to round
  * @returns {vec4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures result === out
+ * @ensures implies(Number.isInteger(old(a[0])) && Math.abs(old(a[0])) <= 1000, out[0] === old(a[0]))
+ * @ensures implies(Number.isInteger(old(a[1])) && Math.abs(old(a[1])) <= 1000, out[1] === old(a[1]))
+ * @ensures implies(Number.isInteger(old(a[2])) && Math.abs(old(a[2])) <= 1000, out[2] === old(a[2]))
+ * @ensures implies(Number.isInteger(old(a[3])) && Math.abs(old(a[3])) <= 1000, out[3] === old(a[3]))
  */
 export function round(out, a) {
   out[0] = glMatrix.round(a[0]);
@@ -252,6 +398,21 @@ export function scale(out, a, b) {
  * @param {ReadonlyVec4} b the second operand
  * @param {Number} scale the amount to scale b by before adding
  * @returns {vec4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} scale
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]) * scale)
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]) * scale)
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]) * scale)
+ * @ensures Object.is(out[3], old(a[3]) + old(b[3]) * scale)
+ * @ensures result === out
  */
 export function scaleAndAdd(out, a, b, scale) {
   out[0] = a[0] + b[0] * scale;
@@ -382,6 +543,18 @@ export function squaredLength(a) {
  * @param {ReadonlyVec4} a vector to negate
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], -old(a[0]))
+ * @ensures Object.is(out[1], -old(a[1]))
+ * @ensures Object.is(out[2], -old(a[2]))
+ * @ensures Object.is(out[3], -old(a[3]))
+ * @ensures result === out
+ */
 export function negate(out, a) {
   out[0] = -a[0];
   out[1] = -a[1];
@@ -397,6 +570,18 @@ export function negate(out, a) {
  * @param {ReadonlyVec4} a vector to invert
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], 1 / old(a[0]))
+ * @ensures Object.is(out[1], 1 / old(a[1]))
+ * @ensures Object.is(out[2], 1 / old(a[2]))
+ * @ensures Object.is(out[3], 1 / old(a[3]))
+ * @ensures result === out
+ */
 export function inverse(out, a) {
   out[0] = 1.0 / a[0];
   out[1] = 1.0 / a[1];
@@ -411,6 +596,15 @@ export function inverse(out, a) {
  * @param {vec4} out the receiving vector
  * @param {ReadonlyVec4} a vector to normalize
  * @returns {vec4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures result === out
+ * @ensures implies(old(a[0]) === 0 && old(a[1]) === 0 && old(a[2]) === 0 && old(a[3]) === 0, out[0] === 0 && out[1] === 0 && out[2] === 0 && out[3] === 0)
  */
 export function normalize(out, a) {
   let x = a[0];
@@ -457,6 +651,18 @@ export function dot(a, b) {
  * @param {ReadonlyVec4} w the third vector
  * @returns {vec4} result
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} u
+ * @param {readonly number[]} v
+ * @param {readonly number[]} w
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires u.length === 4
+ * @requires v.length === 4
+ * @requires w.length === 4
+ * @ensures result === out
+ */
 export function cross(out, u, v, w) {
   let A = v[0] * w[1] - v[1] * w[0],
     B = v[0] * w[2] - v[2] * w[0],
@@ -485,6 +691,21 @@ export function cross(out, u, v, w) {
  * @param {ReadonlyVec4} b the second operand
  * @param {Number} t interpolation amount, in the range [0-1], between the two inputs
  * @returns {vec4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} t
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures Object.is(out[0], old(a[0]) + t * (old(b[0]) - old(a[0])))
+ * @ensures Object.is(out[1], old(a[1]) + t * (old(b[1]) - old(a[1])))
+ * @ensures Object.is(out[2], old(a[2]) + t * (old(b[2]) - old(a[2])))
+ * @ensures Object.is(out[3], old(a[3]) + t * (old(b[3]) - old(a[3])))
+ * @ensures result === out
  */
 export function lerp(out, a, b, t) {
   let ax = a[0];
@@ -541,6 +762,20 @@ export function random(out, scale) {
  * @param {ReadonlyMat4} m matrix to transform with
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} m
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires m.length === 16
+ * @ensures Object.is(out[0], old(m[0]) * old(a[0]) + old(m[4]) * old(a[1]) + old(m[8]) * old(a[2]) + old(m[12]) * old(a[3]))
+ * @ensures Object.is(out[1], old(m[1]) * old(a[0]) + old(m[5]) * old(a[1]) + old(m[9]) * old(a[2]) + old(m[13]) * old(a[3]))
+ * @ensures Object.is(out[2], old(m[2]) * old(a[0]) + old(m[6]) * old(a[1]) + old(m[10]) * old(a[2]) + old(m[14]) * old(a[3]))
+ * @ensures Object.is(out[3], old(m[3]) * old(a[0]) + old(m[7]) * old(a[1]) + old(m[11]) * old(a[2]) + old(m[15]) * old(a[3]))
+ * @ensures result === out
+ */
 export function transformMat4(out, a, m) {
   let x = a[0],
     y = a[1],
@@ -560,6 +795,17 @@ export function transformMat4(out, a, m) {
  * @param {ReadonlyVec4} a the vector to transform
  * @param {ReadonlyQuat} q normalized quaternion to transform with
  * @returns {vec4} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} q
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires q.length === 4
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures result === out
  */
 export function transformQuat(out, a, q) {
 
@@ -598,6 +844,16 @@ export function transformQuat(out, a, q) {
  *
  * @param {vec4} out the receiving vector
  * @returns {vec4} out
+ */
+/**
+ * @param {number[]} out
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @ensures Object.is(out[0], 0)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 0)
+ * @ensures result === out
  */
 export function zero(out) {
   out[0] = 0.0;
@@ -649,6 +905,14 @@ export function exactEquals(a, b) {
  * @param {ReadonlyVec4} a The first vector.
  * @param {ReadonlyVec4} b The second vector.
  * @returns {Boolean} True if the vectors are equal, false otherwise.
+ */
+/**
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures implies(a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3], result)
  */
 export function equals(a, b) {
   let a0 = a[0],

@@ -16,6 +16,14 @@ export let ANGLE_ORDER = "zyx";
  *
  * @param {Number} a value to round
  */
+/**
+ * @param {number} a
+ * @returns {number}
+ * @ensures implies(a >= 0, result >= 0)
+ * @ensures implies(a <= 0, result <= 0)
+ * @ensures implies(Number.isInteger(a) && Math.abs(a) <= 1000, result === a)
+ * @ensures implies(Number.isNaN(a), Number.isNaN(result))
+ */
 export function round(a) {
   if (a >= 0)
     return Math.round(a);

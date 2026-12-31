@@ -30,6 +30,16 @@ export function create() {
  * @param {quat} out the receiving quaternion
  * @returns {quat} out
  */
+/**
+ * @param {number[]} out
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @ensures Object.is(out[0], 0)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 1)
+ * @ensures result === out
+ */
 export function identity(out) {
   out[0] = 0;
   out[1] = 0;
@@ -47,6 +57,18 @@ export function identity(out) {
  * @param {Number} rad the angle in radians
  * @returns {quat} out
  **/
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} axis
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires axis.length === 3
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(axis[0]) && Number.isFinite(axis[1]) && Number.isFinite(axis[2])
+ * @ensures result === out
+ * @ensures implies(rad === 0, out[0] === 0 && out[1] === 0 && out[2] === 0 && out[3] === 1)
+ */
 export function setAxisAngle(out, axis, rad) {
   rad = rad * 0.5;
   let s = Math.sin(rad);
@@ -69,6 +91,16 @@ export function setAxisAngle(out, axis, rad) {
  * @param  {vec3} out_axis  Vector receiving the axis of rotation
  * @param  {ReadonlyQuat} q     Quaternion to be decomposed
  * @return {Number}     Angle, in radians, of the rotation
+ */
+/**
+ * @param {number[]} out_axis
+ * @param {readonly number[]} q
+ * @returns {number}
+ * @requires out_axis.length === 3
+ * @requires q.length === 4
+ * @requires !Number.isNaN(q[3])
+ * @ensures result >= 0
+ * @ensures implies(old(q[3]) === 1, result === 0 && out_axis[0] === 1 && out_axis[1] === 0 && out_axis[2] === 0)
  */
 export function getAxisAngle(out_axis, q) {
   let rad = Math.acos(Math.min(Math.max(q[3], -1), 1)) * 2.0;
@@ -107,6 +139,21 @@ export function getAngle(a, b) {
  * @param {ReadonlyQuat} b the second operand
  * @returns {quat} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3])
+ * @ensures result === out
+ * @ensures implies(old(b[0]) === 0 && old(b[1]) === 0 && old(b[2]) === 0 && old(b[3]) === 1, out[0] === old(a[0]))
+ * @ensures implies(old(b[0]) === 0 && old(b[1]) === 0 && old(b[2]) === 0 && old(b[3]) === 1, out[1] === old(a[1]))
+ * @ensures implies(old(b[0]) === 0 && old(b[1]) === 0 && old(b[2]) === 0 && old(b[3]) === 1, out[2] === old(a[2]))
+ * @ensures implies(old(b[0]) === 0 && old(b[1]) === 0 && old(b[2]) === 0 && old(b[3]) === 1, out[3] === old(a[3]))
+ */
 export function multiply(out, a, b) {
   let ax = a[0],
     ay = a[1],
@@ -131,6 +178,21 @@ export function multiply(out, a, b) {
  * @param {ReadonlyQuat} a quat to rotate
  * @param {number} rad angle (in radians) to rotate
  * @returns {quat} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length >= 4
+ * @requires a.length >= 4
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3])
+ * @ensures result === out
+ * @ensures implies(rad === 0, out[0] === old(a[0]))
+ * @ensures implies(rad === 0, out[1] === old(a[1]))
+ * @ensures implies(rad === 0, out[2] === old(a[2]))
+ * @ensures implies(rad === 0, out[3] === old(a[3]))
  */
 export function rotateX(out, a, rad) {
   rad *= 0.5;
@@ -157,6 +219,21 @@ export function rotateX(out, a, rad) {
  * @param {number} rad angle (in radians) to rotate
  * @returns {quat} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length >= 4
+ * @requires a.length >= 4
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3])
+ * @ensures result === out
+ * @ensures implies(rad === 0, out[0] === old(a[0]))
+ * @ensures implies(rad === 0, out[1] === old(a[1]))
+ * @ensures implies(rad === 0, out[2] === old(a[2]))
+ * @ensures implies(rad === 0, out[3] === old(a[3]))
+ */
 export function rotateY(out, a, rad) {
   rad *= 0.5;
 
@@ -181,6 +258,21 @@ export function rotateY(out, a, rad) {
  * @param {ReadonlyQuat} a quat to rotate
  * @param {number} rad angle (in radians) to rotate
  * @returns {quat} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length >= 4
+ * @requires a.length >= 4
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3])
+ * @ensures result === out
+ * @ensures implies(rad === 0, out[0] === old(a[0]))
+ * @ensures implies(rad === 0, out[1] === old(a[1]))
+ * @ensures implies(rad === 0, out[2] === old(a[2]))
+ * @ensures implies(rad === 0, out[3] === old(a[3]))
  */
 export function rotateZ(out, a, rad) {
   rad *= 0.5;
@@ -208,6 +300,19 @@ export function rotateZ(out, a, rad) {
  * @param {ReadonlyQuat} a quat to calculate W component of
  * @returns {quat} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 3
+ * @requires Math.abs(a[0]) <= 1 && Math.abs(a[1]) <= 1 && Math.abs(a[2]) <= 1
+ * @ensures result === out
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[1]))
+ * @ensures Object.is(out[2], old(a[2]))
+ * @ensures out[3] >= 0
+ */
 export function calculateW(out, a) {
   let x = a[0],
     y = a[1],
@@ -227,6 +332,15 @@ export function calculateW(out, a) {
  * @param {ReadonlyQuat} a quat to calculate the exponential of
  * @returns {quat} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @requires Math.abs(a[0]) <= 1 && Math.abs(a[1]) <= 1 && Math.abs(a[2]) <= 1 && Math.abs(a[3]) <= 1
+ * @ensures result === out
+ */
 export function exp(out, a) {
   let x = a[0],
     y = a[1],
@@ -234,6 +348,7 @@ export function exp(out, a) {
     w = a[3];
 
   let r = Math.sqrt(x * x + y * y + z * z);
+  /** @assert 0 <= r && r <= 2 */
   let et = Math.exp(w);
   let s = r > 0 ? (et * Math.sin(r)) / r : 0;
 
@@ -369,6 +484,15 @@ export function random(out) {
  * @param {ReadonlyQuat} a quat to calculate inverse of
  * @returns {quat} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures result === out
+ * @ensures implies(old(a[0]) === 0 && old(a[1]) === 0 && old(a[2]) === 0 && old(a[3]) === 1, out[0] === 0 && out[1] === 0 && out[2] === 0 && out[3] === 1)
+ */
 export function invert(out, a) {
   let a0 = a[0],
     a1 = a[1],
@@ -394,6 +518,18 @@ export function invert(out, a) {
  * @param {ReadonlyQuat} a quat to calculate conjugate of
  * @returns {quat} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], -old(a[0]))
+ * @ensures Object.is(out[1], -old(a[1]))
+ * @ensures Object.is(out[2], -old(a[2]))
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures result === out
+ */
 export function conjugate(out, a) {
   out[0] = -a[0];
   out[1] = -a[1];
@@ -412,6 +548,15 @@ export function conjugate(out, a) {
  * @param {ReadonlyMat3} m rotation matrix
  * @returns {quat} out
  * @function
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} m
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires m.length === 9
+ * @requires Math.abs(m[0]) <= 1 && Math.abs(m[1]) <= 1 && Math.abs(m[2]) <= 1 && Math.abs(m[3]) <= 1 && Math.abs(m[4]) <= 1 && Math.abs(m[5]) <= 1 && Math.abs(m[6]) <= 1 && Math.abs(m[7]) <= 1 && Math.abs(m[8]) <= 1
+ * @ensures result === out
  */
 export function fromMat3(out, m) {
   // Algorithm in Ken Shoemake's article in 1987 SIGGRAPH course notes
@@ -434,6 +579,12 @@ export function fromMat3(out, m) {
     if (m[8] > m[i * 3 + i]) i = 2;
     let j = (i + 1) % 3;
     let k = (i + 2) % 3;
+    /**
+     * @assert (i === 0 && j === 1 && k === 2) || (i === 1 && j === 2 && k === 0) || (i === 2 && j === 0 && k === 1)
+     * @assert m[i * 3 + i] >= m[j * 3 + j] && m[i * 3 + i] >= m[k * 3 + k]
+     * @assert m[i * 3 + i] - m[j * 3 + j] >= 0
+     * @assert m[i * 3 + i] - m[j * 3 + j] - m[k * 3 + k] >= -1
+     */
 
     fRoot = Math.sqrt(m[i * 3 + i] - m[j * 3 + j] - m[k * 3 + k] + 1.0);
     out[i] = 0.5 * fRoot;
@@ -686,6 +837,14 @@ export const exactEquals = vec4.exactEquals;
  * @param {ReadonlyQuat} a The first unit quaternion.
  * @param {ReadonlyQuat} b The second unit quaternion.
  * @returns {Boolean} True if the quaternions are equal, false otherwise.
+ */
+/**
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 4
+ * @requires b.length === 4
+ * @ensures implies(a[0] === 0 && a[1] === 0 && a[2] === 0 && a[3] === 1 && b[0] === 0 && b[1] === 0 && b[2] === 0 && b[3] === 1, result)
  */
 export function equals(a, b) {
     return Math.abs(vec4.dot(a, b)) >= 1 - glMatrix.EPSILON;

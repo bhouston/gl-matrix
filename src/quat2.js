@@ -115,6 +115,20 @@ export function fromRotationTranslationValues(x1, y1, z1, w1, x2, y2, z2) {
  * @returns {quat2} dual quaternion receiving operation result
  * @function
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} q
+ * @param {readonly number[]} t
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires q.length === 4
+ * @requires t.length === 3
+ * @ensures result === out
+ * @ensures Object.is(out[0], old(q[0]))
+ * @ensures Object.is(out[1], old(q[1]))
+ * @ensures Object.is(out[2], old(q[2]))
+ * @ensures Object.is(out[3], old(q[3]))
+ */
 export function fromRotationTranslation(out, q, t) {
   let ax = t[0] * 0.5,
     ay = t[1] * 0.5,
@@ -142,6 +156,19 @@ export function fromRotationTranslation(out, q, t) {
  * @returns {quat2} dual quaternion receiving operation result
  * @function
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} t
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires t.length === 3
+ * @ensures Object.is(out[0], 0)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 1)
+ * @ensures Object.is(out[7], 0)
+ * @ensures result === out
+ */
 export function fromTranslation(out, t) {
   out[0] = 0;
   out[1] = 0;
@@ -161,6 +188,22 @@ export function fromTranslation(out, t) {
  * @param {ReadonlyQuat} q the quaternion
  * @returns {quat2} dual quaternion receiving operation result
  * @function
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} q
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires q.length === 4
+ * @ensures Object.is(out[0], old(q[0]))
+ * @ensures Object.is(out[1], old(q[1]))
+ * @ensures Object.is(out[2], old(q[2]))
+ * @ensures Object.is(out[3], old(q[3]))
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[5], 0)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures result === out
  */
 export function fromRotation(out, q) {
   out[0] = q[0];
@@ -200,6 +243,22 @@ export function fromMat4(out, a) {
  * @returns {quat2} out
  * @function
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[1]))
+ * @ensures Object.is(out[2], old(a[2]))
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures Object.is(out[4], old(a[4]))
+ * @ensures Object.is(out[5], old(a[5]))
+ * @ensures Object.is(out[6], old(a[6]))
+ * @ensures Object.is(out[7], old(a[7]))
+ * @ensures result === out
+ */
 export function copy(out, a) {
   out[0] = a[0];
   out[1] = a[1];
@@ -217,6 +276,20 @@ export function copy(out, a) {
  *
  * @param {quat2} out the receiving quaternion
  * @returns {quat2} out
+ */
+/**
+ * @param {number[]} out
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @ensures Object.is(out[0], 0)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 1)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[5], 0)
+ * @ensures Object.is(out[6], 0)
+ * @ensures Object.is(out[7], 0)
+ * @ensures result === out
  */
 export function identity(out) {
   out[0] = 0;
@@ -245,6 +318,28 @@ export function identity(out) {
  * @returns {quat2} out
  * @function
  */
+/**
+ * @param {number[]} out
+ * @param {number} x1
+ * @param {number} y1
+ * @param {number} z1
+ * @param {number} w1
+ * @param {number} x2
+ * @param {number} y2
+ * @param {number} z2
+ * @param {number} w2
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @ensures Object.is(out[0], x1)
+ * @ensures Object.is(out[1], y1)
+ * @ensures Object.is(out[2], z1)
+ * @ensures Object.is(out[3], w1)
+ * @ensures Object.is(out[4], x2)
+ * @ensures Object.is(out[5], y2)
+ * @ensures Object.is(out[6], z2)
+ * @ensures Object.is(out[7], w2)
+ * @ensures result === out
+ */
 export function set(out, x1, y1, z1, w1, x2, y2, z2, w2) {
   out[0] = x1;
   out[1] = y1;
@@ -272,6 +367,18 @@ export const getReal = quat.copy;
  * @param  {ReadonlyQuat2} a Dual Quaternion
  * @return {quat} dual part
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 8
+ * @ensures Object.is(out[0], old(a[4]))
+ * @ensures Object.is(out[1], old(a[5]))
+ * @ensures Object.is(out[2], old(a[6]))
+ * @ensures Object.is(out[3], old(a[7]))
+ * @ensures result === out
+ */
 export function getDual(out, a) {
   out[0] = a[4];
   out[1] = a[5];
@@ -298,6 +405,18 @@ export const setReal = quat.copy;
  * @returns {quat2} out
  * @function
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} q
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires q.length === 4
+ * @ensures Object.is(out[4], old(q[0]))
+ * @ensures Object.is(out[5], old(q[1]))
+ * @ensures Object.is(out[6], old(q[2]))
+ * @ensures Object.is(out[7], old(q[3]))
+ * @ensures result === out
+ */
 export function setDual(out, q) {
   out[4] = q[0];
   out[5] = q[1];
@@ -311,6 +430,16 @@ export function setDual(out, q) {
  * @param  {vec3} out translation
  * @param  {ReadonlyQuat2} a Dual Quaternion to be decomposed
  * @return {vec3} translation
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 3
+ * @requires a.length === 8
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5]) && Number.isFinite(a[6]) && Number.isFinite(a[7])
+ * @ensures result === out
+ * @ensures implies(old(a[0]) === 0 && old(a[1]) === 0 && old(a[2]) === 0 && old(a[3]) === 1 && old(a[4]) === 0 && old(a[5]) === 0 && old(a[6]) === 0 && old(a[7]) === 0, out[0] === 0 && out[1] === 0 && out[2] === 0)
  */
 export function getTranslation(out, a) {
   let ax = a[4],
@@ -334,6 +463,25 @@ export function getTranslation(out, a) {
  * @param {ReadonlyQuat2} a the dual quaternion to translate
  * @param {ReadonlyVec3} v vector to translate by
  * @returns {quat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @requires v.length === 3
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5]) && Number.isFinite(a[6]) && Number.isFinite(a[7])
+ * @ensures result === out
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[0] === old(a[0]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[1] === old(a[1]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[2] === old(a[2]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[3] === old(a[3]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[4] === old(a[4]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[5] === old(a[5]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[6] === old(a[6]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0 && old(v[2]) === 0, out[7] === old(a[7]))
  */
 export function translate(out, a, v) {
   let ax1 = a[0],
@@ -365,6 +513,17 @@ export function translate(out, a, v) {
  * @param {ReadonlyQuat2} a the dual quaternion to rotate
  * @param {number} rad how far should the rotation be
  * @returns {quat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5]) && Number.isFinite(a[6]) && Number.isFinite(a[7])
+ * @ensures result === out
  */
 export function rotateX(out, a, rad) {
   let bx = -a[0],
@@ -399,6 +558,17 @@ export function rotateX(out, a, rad) {
  * @param {number} rad how far should the rotation be
  * @returns {quat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5]) && Number.isFinite(a[6]) && Number.isFinite(a[7])
+ * @ensures result === out
+ */
 export function rotateY(out, a, rad) {
   let bx = -a[0],
     by = -a[1],
@@ -431,6 +601,17 @@ export function rotateY(out, a, rad) {
  * @param {ReadonlyQuat2} a the dual quaternion to rotate
  * @param {number} rad how far should the rotation be
  * @returns {quat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5]) && Number.isFinite(a[6]) && Number.isFinite(a[7])
+ * @ensures result === out
  */
 export function rotateZ(out, a, rad) {
   let bx = -a[0],
@@ -465,6 +646,24 @@ export function rotateZ(out, a, rad) {
  * @param {ReadonlyQuat} q quaternion to rotate by
  * @returns {quat2} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} q
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @requires q.length === 4
+ * @ensures result === out
+ * @ensures Object.is(out[0], old(a[0]) * old(q[3]) + old(a[3]) * old(q[0]) + old(a[1]) * old(q[2]) - old(a[2]) * old(q[1]))
+ * @ensures Object.is(out[1], old(a[1]) * old(q[3]) + old(a[3]) * old(q[1]) + old(a[2]) * old(q[0]) - old(a[0]) * old(q[2]))
+ * @ensures Object.is(out[2], old(a[2]) * old(q[3]) + old(a[3]) * old(q[2]) + old(a[0]) * old(q[1]) - old(a[1]) * old(q[0]))
+ * @ensures Object.is(out[3], old(a[3]) * old(q[3]) - old(a[0]) * old(q[0]) - old(a[1]) * old(q[1]) - old(a[2]) * old(q[2]))
+ * @ensures Object.is(out[4], old(a[4]) * old(q[3]) + old(a[7]) * old(q[0]) + old(a[5]) * old(q[2]) - old(a[6]) * old(q[1]))
+ * @ensures Object.is(out[5], old(a[5]) * old(q[3]) + old(a[7]) * old(q[1]) + old(a[6]) * old(q[0]) - old(a[4]) * old(q[2]))
+ * @ensures Object.is(out[6], old(a[6]) * old(q[3]) + old(a[7]) * old(q[2]) + old(a[4]) * old(q[1]) - old(a[5]) * old(q[0]))
+ * @ensures Object.is(out[7], old(a[7]) * old(q[3]) - old(a[4]) * old(q[0]) - old(a[5]) * old(q[1]) - old(a[6]) * old(q[2]))
+ */
 export function rotateByQuatAppend(out, a, q) {
   let qx = q[0],
     qy = q[1],
@@ -497,6 +696,24 @@ export function rotateByQuatAppend(out, a, q) {
  * @param {ReadonlyQuat} q quaternion to rotate by
  * @param {ReadonlyQuat2} a the dual quaternion to rotate
  * @returns {quat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} q
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires q.length === 4
+ * @requires a.length === 8
+ * @ensures result === out
+ * @ensures Object.is(out[0], old(q[0]) * old(a[3]) + old(q[3]) * old(a[0]) + old(q[1]) * old(a[2]) - old(q[2]) * old(a[1]))
+ * @ensures Object.is(out[1], old(q[1]) * old(a[3]) + old(q[3]) * old(a[1]) + old(q[2]) * old(a[0]) - old(q[0]) * old(a[2]))
+ * @ensures Object.is(out[2], old(q[2]) * old(a[3]) + old(q[3]) * old(a[2]) + old(q[0]) * old(a[1]) - old(q[1]) * old(a[0]))
+ * @ensures Object.is(out[3], old(q[3]) * old(a[3]) - old(q[0]) * old(a[0]) - old(q[1]) * old(a[1]) - old(q[2]) * old(a[2]))
+ * @ensures Object.is(out[4], old(q[0]) * old(a[7]) + old(q[3]) * old(a[4]) + old(q[1]) * old(a[6]) - old(q[2]) * old(a[5]))
+ * @ensures Object.is(out[5], old(q[1]) * old(a[7]) + old(q[3]) * old(a[5]) + old(q[2]) * old(a[4]) - old(q[0]) * old(a[6]))
+ * @ensures Object.is(out[6], old(q[2]) * old(a[7]) + old(q[3]) * old(a[6]) + old(q[0]) * old(a[5]) - old(q[1]) * old(a[4]))
+ * @ensures Object.is(out[7], old(q[3]) * old(a[7]) - old(q[0]) * old(a[4]) - old(q[1]) * old(a[5]) - old(q[2]) * old(a[6]))
  */
 export function rotateByQuatPrepend(out, q, a) {
   let qx = q[0],
@@ -531,6 +748,19 @@ export function rotateByQuatPrepend(out, q, a) {
  * @param {ReadonlyVec3} axis the axis to rotate around
  * @param {Number} rad how far the rotation should be
  * @returns {quat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} axis
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @requires axis.length === 3
+ * @requires Math.abs(axis[0]) <= 1 && Math.abs(axis[1]) <= 1 && Math.abs(axis[2]) <= 1
+ * @requires Number.isFinite(rad)
+ * @ensures result === out
  */
 export function rotateAroundAxis(out, a, axis, rad) {
   //Special case for rad = 0
@@ -576,6 +806,24 @@ export function rotateAroundAxis(out, a, axis, rad) {
  * @returns {quat2} out
  * @function
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @requires b.length === 8
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) + old(b[3]))
+ * @ensures Object.is(out[4], old(a[4]) + old(b[4]))
+ * @ensures Object.is(out[5], old(a[5]) + old(b[5]))
+ * @ensures Object.is(out[6], old(a[6]) + old(b[6]))
+ * @ensures Object.is(out[7], old(a[7]) + old(b[7]))
+ * @ensures result === out
+ */
 export function add(out, a, b) {
   out[0] = a[0] + b[0];
   out[1] = a[1] + b[1];
@@ -595,6 +843,20 @@ export function add(out, a, b) {
  * @param {ReadonlyQuat2} a the first operand
  * @param {ReadonlyQuat2} b the second operand
  * @returns {quat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @requires b.length === 8
+ * @ensures result === out
+ * @ensures Object.is(out[0], old(a[0]) * old(b[3]) + old(a[3]) * old(b[0]) + old(a[1]) * old(b[2]) - old(a[2]) * old(b[1]))
+ * @ensures Object.is(out[1], old(a[1]) * old(b[3]) + old(a[3]) * old(b[1]) + old(a[2]) * old(b[0]) - old(a[0]) * old(b[2]))
+ * @ensures Object.is(out[2], old(a[2]) * old(b[3]) + old(a[3]) * old(b[2]) + old(a[0]) * old(b[1]) - old(a[1]) * old(b[0]))
+ * @ensures Object.is(out[3], old(a[3]) * old(b[3]) - old(a[0]) * old(b[0]) - old(a[1]) * old(b[1]) - old(a[2]) * old(b[2]))
  */
 export function multiply(out, a, b) {
   let ax0 = a[0],
@@ -671,6 +933,24 @@ export const mul = multiply;
  * @returns {quat2} out
  * @function
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} b
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5]) && Number.isFinite(a[6]) && Number.isFinite(a[7])
+ * @ensures result === out
+ * @ensures implies(b === 1, out[0] === old(a[0]))
+ * @ensures implies(b === 1, out[1] === old(a[1]))
+ * @ensures implies(b === 1, out[2] === old(a[2]))
+ * @ensures implies(b === 1, out[3] === old(a[3]))
+ * @ensures implies(b === 1, out[4] === old(a[4]))
+ * @ensures implies(b === 1, out[5] === old(a[5]))
+ * @ensures implies(b === 1, out[6] === old(a[6]))
+ * @ensures implies(b === 1, out[7] === old(a[7]))
+ */
 export function scale(out, a, b) {
   out[0] = a[0] * b;
   out[1] = a[1] * b;
@@ -746,6 +1026,22 @@ export function invert(out, a) {
  * @param {quat2} out the receiving quaternion
  * @param {ReadonlyQuat2} a quat to calculate conjugate of
  * @returns {quat2} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 8
+ * @requires a.length === 8
+ * @ensures Object.is(out[0], -old(a[0]))
+ * @ensures Object.is(out[1], -old(a[1]))
+ * @ensures Object.is(out[2], -old(a[2]))
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures Object.is(out[4], -old(a[4]))
+ * @ensures Object.is(out[5], -old(a[5]))
+ * @ensures Object.is(out[6], -old(a[6]))
+ * @ensures Object.is(out[7], old(a[7]))
+ * @ensures result === out
  */
 export function conjugate(out, a) {
   out[0] = -a[0];
@@ -896,6 +1192,21 @@ export function exactEquals(a, b) {
  * @param {ReadonlyQuat2} a the first dual quat.
  * @param {ReadonlyQuat2} b the second dual quat.
  * @returns {Boolean} true if the dual quats are equal, false otherwise.
+ */
+/**
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 8
+ * @requires b.length === 8
+ * @ensures implies(Number.isNaN(a[0]) || Number.isNaN(b[0]), !result)
+ * @ensures implies(Number.isNaN(a[1]) || Number.isNaN(b[1]), !result)
+ * @ensures implies(Number.isNaN(a[2]) || Number.isNaN(b[2]), !result)
+ * @ensures implies(Number.isNaN(a[3]) || Number.isNaN(b[3]), !result)
+ * @ensures implies(Number.isNaN(a[4]) || Number.isNaN(b[4]), !result)
+ * @ensures implies(Number.isNaN(a[5]) || Number.isNaN(b[5]), !result)
+ * @ensures implies(Number.isNaN(a[6]) || Number.isNaN(b[6]), !result)
+ * @ensures implies(Number.isNaN(a[7]) || Number.isNaN(b[7]), !result)
  */
 export function equals(a, b) {
   let a0 = a[0],

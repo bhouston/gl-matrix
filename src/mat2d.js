@@ -61,6 +61,20 @@ export function clone(a) {
  * @param {ReadonlyMat2d} a the source matrix
  * @returns {mat2d} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires a.length === 6
+ * @ensures Object.is(out[0], old(a[0]))
+ * @ensures Object.is(out[1], old(a[1]))
+ * @ensures Object.is(out[2], old(a[2]))
+ * @ensures Object.is(out[3], old(a[3]))
+ * @ensures Object.is(out[4], old(a[4]))
+ * @ensures Object.is(out[5], old(a[5]))
+ * @ensures result === out
+ */
 export function copy(out, a) {
   out[0] = a[0];
   out[1] = a[1];
@@ -76,6 +90,18 @@ export function copy(out, a) {
  *
  * @param {mat2d} out the receiving matrix
  * @returns {mat2d} out
+ */
+/**
+ * @param {number[]} out
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @ensures Object.is(out[0], 1)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 1)
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[5], 0)
+ * @ensures result === out
  */
 export function identity(out) {
   out[0] = 1;
@@ -120,6 +146,24 @@ export function fromValues(a, b, c, d, tx, ty) {
  * @param {Number} tx Component TX (index 4)
  * @param {Number} ty Component TY (index 5)
  * @returns {mat2d} out
+ */
+/**
+ * @param {number[]} out
+ * @param {number} a
+ * @param {number} b
+ * @param {number} c
+ * @param {number} d
+ * @param {number} tx
+ * @param {number} ty
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @ensures Object.is(out[0], a)
+ * @ensures Object.is(out[1], b)
+ * @ensures Object.is(out[2], c)
+ * @ensures Object.is(out[3], d)
+ * @ensures Object.is(out[4], tx)
+ * @ensures Object.is(out[5], ty)
+ * @ensures result === out
  */
 export function set(out, a, b, c, d, tx, ty) {
   out[0] = a;
@@ -186,6 +230,22 @@ export function determinant(a) {
  * @param {ReadonlyMat2d} b the second operand
  * @returns {mat2d} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires a.length === 6
+ * @requires b.length === 6
+ * @ensures Object.is(out[0], old(a[0]) * old(b[0]) + old(a[2]) * old(b[1]))
+ * @ensures Object.is(out[1], old(a[1]) * old(b[0]) + old(a[3]) * old(b[1]))
+ * @ensures Object.is(out[2], old(a[0]) * old(b[2]) + old(a[2]) * old(b[3]))
+ * @ensures Object.is(out[3], old(a[1]) * old(b[2]) + old(a[3]) * old(b[3]))
+ * @ensures Object.is(out[4], old(a[0]) * old(b[4]) + old(a[2]) * old(b[5]) + old(a[4]))
+ * @ensures Object.is(out[5], old(a[1]) * old(b[4]) + old(a[3]) * old(b[5]) + old(a[5]))
+ * @ensures result === out
+ */
 export function multiply(out, a, b) {
   let a0 = a[0],
     a1 = a[1],
@@ -216,6 +276,23 @@ export function multiply(out, a, b) {
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat2d} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires a.length === 6
+ * @requires Number.isFinite(rad)
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5])
+ * @ensures result === out
+ * @ensures implies(rad === 0, out[0] === old(a[0]))
+ * @ensures implies(rad === 0, out[1] === old(a[1]))
+ * @ensures implies(rad === 0, out[2] === old(a[2]))
+ * @ensures implies(rad === 0, out[3] === old(a[3]))
+ * @ensures implies(rad === 0, out[4] === old(a[4]))
+ * @ensures implies(rad === 0, out[5] === old(a[5]))
+ */
 export function rotate(out, a, rad) {
   let a0 = a[0],
     a1 = a[1],
@@ -242,6 +319,22 @@ export function rotate(out, a, rad) {
  * @param {ReadonlyVec2} v the vec2 to scale the matrix by
  * @returns {mat2d} out
  **/
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires a.length === 6
+ * @requires v.length === 2
+ * @ensures Object.is(out[0], old(a[0]) * old(v[0]))
+ * @ensures Object.is(out[1], old(a[1]) * old(v[0]))
+ * @ensures Object.is(out[2], old(a[2]) * old(v[1]))
+ * @ensures Object.is(out[3], old(a[3]) * old(v[1]))
+ * @ensures Object.is(out[4], old(a[4]))
+ * @ensures Object.is(out[5], old(a[5]))
+ * @ensures result === out
+ */
 export function scale(out, a, v) {
   let a0 = a[0],
     a1 = a[1],
@@ -268,6 +361,23 @@ export function scale(out, a, v) {
  * @param {ReadonlyVec2} v the vec2 to translate the matrix by
  * @returns {mat2d} out
  **/
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires a.length === 6
+ * @requires v.length === 2
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5])
+ * @ensures result === out
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0, out[0] === old(a[0]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0, out[1] === old(a[1]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0, out[2] === old(a[2]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0, out[3] === old(a[3]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0, out[4] === old(a[4]))
+ * @ensures implies(old(v[0]) === 0 && old(v[1]) === 0, out[5] === old(a[5]))
+ */
 export function translate(out, a, v) {
   let a0 = a[0],
     a1 = a[1],
@@ -297,6 +407,16 @@ export function translate(out, a, v) {
  * @param {Number} rad the angle to rotate the matrix by
  * @returns {mat2d} out
  */
+/**
+ * @param {number[]} out
+ * @param {number} rad
+ * @returns {number[]}
+ * @requires Number.isFinite(rad)
+ * @requires out.length === 6
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[5], 0)
+ * @ensures result === out
+ */
 export function fromRotation(out, rad) {
   let s = Math.sin(rad),
     c = Math.cos(rad);
@@ -320,6 +440,20 @@ export function fromRotation(out, rad) {
  * @param {ReadonlyVec2} v Scaling vector
  * @returns {mat2d} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires v.length === 2
+ * @ensures Object.is(out[0], old(v[0]))
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], old(v[1]))
+ * @ensures Object.is(out[4], 0)
+ * @ensures Object.is(out[5], 0)
+ * @ensures result === out
+ */
 export function fromScaling(out, v) {
   out[0] = v[0];
   out[1] = 0;
@@ -340,6 +474,20 @@ export function fromScaling(out, v) {
  * @param {mat2d} out mat2d receiving operation result
  * @param {ReadonlyVec2} v Translation vector
  * @returns {mat2d} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} v
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires v.length === 2
+ * @ensures Object.is(out[0], 1)
+ * @ensures Object.is(out[1], 0)
+ * @ensures Object.is(out[2], 0)
+ * @ensures Object.is(out[3], 1)
+ * @ensures Object.is(out[4], old(v[0]))
+ * @ensures Object.is(out[5], old(v[1]))
+ * @ensures result === out
  */
 export function fromTranslation(out, v) {
   out[0] = 1;
@@ -387,6 +535,13 @@ export function str(a) {
  * @param {ReadonlyMat2d} a the matrix to calculate Frobenius norm of
  * @returns {Number} Frobenius norm
  */
+/**
+ * @param {readonly number[]} a
+ * @returns {number}
+ * @requires a.length === 6
+ * @requires Number.isFinite(a[0]) && Number.isFinite(a[1]) && Number.isFinite(a[2]) && Number.isFinite(a[3]) && Number.isFinite(a[4]) && Number.isFinite(a[5])
+ * @ensures result >= 0
+ */
 export function frob(a) {
   return Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2] + a[3] * a[3] + a[4] * a[4] + a[5] * a[5] + 1);
 }
@@ -398,6 +553,22 @@ export function frob(a) {
  * @param {ReadonlyMat2d} a the first operand
  * @param {ReadonlyMat2d} b the second operand
  * @returns {mat2d} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires a.length === 6
+ * @requires b.length === 6
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) + old(b[3]))
+ * @ensures Object.is(out[4], old(a[4]) + old(b[4]))
+ * @ensures Object.is(out[5], old(a[5]) + old(b[5]))
+ * @ensures result === out
  */
 export function add(out, a, b) {
   out[0] = a[0] + b[0];
@@ -417,6 +588,22 @@ export function add(out, a, b) {
  * @param {ReadonlyMat2d} b the second operand
  * @returns {mat2d} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires a.length === 6
+ * @requires b.length === 6
+ * @ensures Object.is(out[0], old(a[0]) - old(b[0]))
+ * @ensures Object.is(out[1], old(a[1]) - old(b[1]))
+ * @ensures Object.is(out[2], old(a[2]) - old(b[2]))
+ * @ensures Object.is(out[3], old(a[3]) - old(b[3]))
+ * @ensures Object.is(out[4], old(a[4]) - old(b[4]))
+ * @ensures Object.is(out[5], old(a[5]) - old(b[5]))
+ * @ensures result === out
+ */
 export function subtract(out, a, b) {
   out[0] = a[0] - b[0];
   out[1] = a[1] - b[1];
@@ -434,6 +621,21 @@ export function subtract(out, a, b) {
  * @param {ReadonlyMat2d} a the matrix to scale
  * @param {Number} b amount to scale the matrix's elements by
  * @returns {mat2d} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} b
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires a.length === 6
+ * @ensures Object.is(out[0], old(a[0]) * b)
+ * @ensures Object.is(out[1], old(a[1]) * b)
+ * @ensures Object.is(out[2], old(a[2]) * b)
+ * @ensures Object.is(out[3], old(a[3]) * b)
+ * @ensures Object.is(out[4], old(a[4]) * b)
+ * @ensures Object.is(out[5], old(a[5]) * b)
+ * @ensures result === out
  */
 export function multiplyScalar(out, a, b) {
   out[0] = a[0] * b;
@@ -453,6 +655,23 @@ export function multiplyScalar(out, a, b) {
  * @param {ReadonlyMat2d} b the second operand
  * @param {Number} scale the amount to scale b's elements by before adding
  * @returns {mat2d} out
+ */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @param {number} scale
+ * @returns {number[]}
+ * @requires out.length === 6
+ * @requires a.length === 6
+ * @requires b.length === 6
+ * @ensures Object.is(out[0], old(a[0]) + old(b[0]) * scale)
+ * @ensures Object.is(out[1], old(a[1]) + old(b[1]) * scale)
+ * @ensures Object.is(out[2], old(a[2]) + old(b[2]) * scale)
+ * @ensures Object.is(out[3], old(a[3]) + old(b[3]) * scale)
+ * @ensures Object.is(out[4], old(a[4]) + old(b[4]) * scale)
+ * @ensures Object.is(out[5], old(a[5]) + old(b[5]) * scale)
+ * @ensures result === out
  */
 export function multiplyScalarAndAdd(out, a, b, scale) {
   out[0] = a[0] + b[0] * scale;
@@ -497,6 +716,19 @@ export function exactEquals(a, b) {
  * @param {ReadonlyMat2d} a The first matrix.
  * @param {ReadonlyMat2d} b The second matrix.
  * @returns {Boolean} True if the matrices are equal, false otherwise.
+ */
+/**
+ * @param {readonly number[]} a
+ * @param {readonly number[]} b
+ * @returns {boolean}
+ * @requires a.length === 6
+ * @requires b.length === 6
+ * @ensures implies(Number.isNaN(a[0]) || Number.isNaN(b[0]), !result)
+ * @ensures implies(Number.isNaN(a[1]) || Number.isNaN(b[1]), !result)
+ * @ensures implies(Number.isNaN(a[2]) || Number.isNaN(b[2]), !result)
+ * @ensures implies(Number.isNaN(a[3]) || Number.isNaN(b[3]), !result)
+ * @ensures implies(Number.isNaN(a[4]) || Number.isNaN(b[4]), !result)
+ * @ensures implies(Number.isNaN(a[5]) || Number.isNaN(b[5]), !result)
  */
 export function equals(a, b) {
   let a0 = a[0],
