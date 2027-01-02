@@ -66,6 +66,6 @@
     "rollup-plugin-size-snapshot": "^0.12.0",
     "rollup-plugin-terser": "^7.0.2",
     "typescript": "^5.9.2",
-    "verifyscript": "0.0.24"
+    "verifyscript": "0.0.26"
   }
 }
