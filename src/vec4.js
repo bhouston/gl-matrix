@@ -382,6 +382,19 @@ export function round(out, a) {
  * @param {Number} b amount to scale the vector by
  * @returns {vec4} out
  */
+/**
+ * @param {number[]} out
+ * @param {readonly number[]} a
+ * @param {number} b
+ * @returns {number[]}
+ * @requires out.length === 4
+ * @requires a.length === 4
+ * @ensures Object.is(out[0], old(a[0]) * b)
+ * @ensures Object.is(out[1], old(a[1]) * b)
+ * @ensures Object.is(out[2], old(a[2]) * b)
+ * @ensures Object.is(out[3], old(a[3]) * b)
+ * @ensures result === out
+ */
 export function scale(out, a, b) {
   out[0] = a[0] * b;
   out[1] = a[1] * b;

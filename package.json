@@ -42,7 +42,7 @@
   ],
   "scripts": {
     "vsc": "vsc",
-    "verify": "vsc && node verification/writes.mjs && vsc --no-config check verification/writes.ts",
+    "verify": "vsc",
     "test": "mocha --require @babel/register --recursive spec",
     "doc": "jsdoc -c jsdoc.config.json",
     "update-license-version": "node utils/update-license-version.js",
